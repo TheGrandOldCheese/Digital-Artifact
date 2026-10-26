@@ -1,5 +1,3 @@
-// in this update, I improve the exceptions process.
-
 import java.util.Scanner;
 
 public class DigitalArtefact1
@@ -29,9 +27,9 @@ public class DigitalArtefact1
 
         System.out.println("In this programme, you have four choices:\nOption 1: View your full name\nOption 2: View your employer\nOption 3: View years until retirement\nOption 4: Hear some personalised words of encouragement");
         int option = 0;
-        String proceed = "Yes";
+        String proceed = "yes";
         
-        while(proceed.equals("Yes"))
+        while(proceed.equals("yes"))
         {
             do
             {
@@ -63,6 +61,7 @@ public class DigitalArtefact1
 
             System.out.println("Do you want to proceed?");
             proceed = scanner.nextLine();
+            proceed = proceed.toLowerCase();
         }
 
         System.out.println("The programme will exit now. Goodbye!");
@@ -70,7 +69,6 @@ public class DigitalArtefact1
 
 //-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-    
     private static void optionOne(String forename, String surname)
     {
         System.out.println("Your full name is: " + forename + " " + surname + ".");  
