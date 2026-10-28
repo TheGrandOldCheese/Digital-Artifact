@@ -19,7 +19,7 @@ public class DigitalArtefact1
 
 //-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
         //this section serves to give the user options
-        System.out.println("In this programme, you have four choices:\nOption 1: Input a sudoku\nOption 2: Let the computer solve the sudoku\nOption 3: View solved sudoukus\nOption 4: Solve the sudoku yourself");
+        System.out.println("In this programme, you have four choices:\nOption 1: Input a sudoku\nOption 2: Let the computer solve the sudoku\nOption 3: View solved sudokus\nOption 4: Solve the sudoku yourself");
         int option = 0;
         String proceed = "yes";
         
@@ -34,19 +34,19 @@ public class DigitalArtefact1
                 }
                 catch(Exception e) 
                 {
-                    System.out.println("Please enter a number between 1 and 4."); //exceptions are caught here.
+                    System.out.println("Please enter a number between 1 and 4."); //exceptions are caught here
                 }
 
                 scanner.nextLine();
             }
             while(!((option == 1) || (option == 2) || (option == 3) || (option == 4)));
 
-            System.out.println("Great job, " + forename + ". You have selected option number " + option + ".");
+            System.out.println("Thank you, " + forename + ". You have selected option number " + option + ".");
         
             switch(option)
             {
                 case 1:
-                    optionOne(); //sudoku input
+                    optionOne(Scanner scanner); //sudoku input
                     break;
             
                 case 2:
@@ -71,7 +71,7 @@ public class DigitalArtefact1
 
 //-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-    private static void optionOne()
+    private static void optionOne(Scanner scanner) //won't be able to take inputs without 'scanner' parameter
     {
         System.out.println("The sudoku comes in this format:");  
         
@@ -90,6 +90,18 @@ public class DigitalArtefact1
 
         print2DArray(empty_grid);
         System.out.println("where '0' is a placeholder.");
+
+        //TEST THIS METHOD USING A NON-UNIQUE GRID
+        int stopLoop = -1; //below loop will continue until the user inputs -1
+
+        System.out.println("Please enter a row and column number to replace with a number between '1' and '9' inclusive.\n Input '-1' at any point to end the loop. ");
+
+        do
+        {
+            System.out.println("Column: ");
+            int columnNum = scanner.nextInt();
+            int rowNum = scanner.nextInt();
+        }while(stopLoop!=-1);
     }
 
     private static void optionTwo()
@@ -107,10 +119,13 @@ public class DigitalArtefact1
         System.out.println("c");  
     }
 
+//-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
     private static void print2DArray(int[][] grid)  //prints the sudoku in a readable format
     {
-        /* the lines under this method aren't just to improve readability-
-            the 3x3 grid follows the rules of sudoku */
+        /* formatting the sudoku board into several 3x3 grids
+            helps with solving the board */
+
         for (int i = 0; i < grid.length; i++)
         {  
             if ((i % 3 == 0) && (i != 0))
