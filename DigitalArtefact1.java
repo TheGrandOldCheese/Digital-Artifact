@@ -46,7 +46,7 @@ public class DigitalArtefact1
             switch(option)
             {
                 case 1:
-                    optionOne(Scanner scanner); //sudoku input
+                    optionOne(scanner); //sudoku input
                     break;
             
                 case 2:
@@ -67,6 +67,7 @@ public class DigitalArtefact1
         }
 
         System.out.println("The programme will exit now. Goodbye!");
+        scanner.close();
     }
 
 //-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -94,14 +95,22 @@ public class DigitalArtefact1
         //TEST THIS METHOD USING A NON-UNIQUE GRID
         int stopLoop = -1; //below loop will continue until the user inputs -1
 
-        System.out.println("Please enter a row and column number to replace with a number between '1' and '9' inclusive.\n Input '-1' at any point to end the loop. ");
+        System.out.println("Please enter a row and column number to replace with a number between '1' and '9' inclusive.\nInput '-1' at any point to end the loop. ");
 
-        do
-        {
-            System.out.println("Column: ");
-            int columnNum = scanner.nextInt();
-            int rowNum = scanner.nextInt();
+        do //FIX THIS- RESET LOOP IF INPUT IS WRONG
+        {   try
+            {
+                System.out.println("Column: ");
+                int columnNum = scanner.nextInt();
+                System.out.println("Row: ");
+                int rowNum = scanner.nextInt(); //code immed
+            }catch (Exception e)
+            {
+                System.out.println("Please enter a row and column number to replace with a number between '1' and '9' inclusive.");
+            }
         }while(stopLoop!=-1);
+        
+        scanner.nextLine(); //ensures that the code does not immediately close after finishing this option
     }
 
     private static void optionTwo()
@@ -144,3 +153,4 @@ public class DigitalArtefact1
         }
     }
 }
+
