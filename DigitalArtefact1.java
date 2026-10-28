@@ -1,34 +1,25 @@
 import java.util.Scanner;
 
-//testing
-//close scanner at end
+//this code is an approximate plan, and may not be kept to.
+//CHANGE NAME, CLOSE SCANNER
 
 public class DigitalArtefact1
 {
-    public static void main(String[] args)
+    public static void main(String[] args) 
     {
-        System.out.println("Hello and welcome to the programme. Before we start, let's collect some data about you.");
+
+        //this section acts as an introduction to the code
+        System.out.println("Hello and welcome to the programme.");
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("What is your first name?");
+        System.out.println("But first, what is your name?");
         String forename = scanner.nextLine();
 
-        System.out.println("What is your surname?");
-        String surname = scanner.nextLine();
-
-        System.out.println("Where do you work?");
-        String employer = scanner.nextLine();
-
-        System.out.println("How many years have you worked for " + employer + "?" );
-        int timeWork = scanner.nextInt();
-
-
-        System.out.println("Okay, all information has been gathered.");
-        System.out.println("Welcome to the programme, " + forename + " " + surname +  ". Congratulations on working for " + employer + " for " + timeWork + " years.\nNow, let's begin...");
+        System.out.println("Welcome to the programme, " + forename + ".\nNow, let's begin...");
 
 //-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-        System.out.println("In this programme, you have four choices:\nOption 1: View your full name\nOption 2: View your employer\nOption 3: View years until retirement\nOption 4: Hear some personalised words of encouragement");
+        //this section serves to give the user options
+        System.out.println("In this programme, you have four choices:\nOption 1: Input a sudoku\nOption 2: Let the computer solve the sudoku\nOption 3: View solved sudoukus\nOption 4: Solve the sudoku yourself");
         int option = 0;
         String proceed = "yes";
         
@@ -37,7 +28,15 @@ public class DigitalArtefact1
             do
             {
                 System.out.println("Please select the options, from 1 to 4.");
-                option = scanner.nextInt();
+                try
+                {
+                    option = scanner.nextInt();
+                }
+                catch(Exception e) 
+                {
+                    System.out.println("Please enter a number between 1 and 4."); //exceptions are caught here.
+                }
+
                 scanner.nextLine();
             }
             while(!((option == 1) || (option == 2) || (option == 3) || (option == 4)));
@@ -47,19 +46,19 @@ public class DigitalArtefact1
             switch(option)
             {
                 case 1:
-                    optionOne(forename, surname);
+                    optionOne(); //sudoku input
                     break;
             
                 case 2:
-                    optionTwo(employer);
+                    optionTwo(); //computer solve sudoku
                     break;
             
                 case 3:
-                    optionThree(timeWork);
+                    optionThree(); //person solve sudoku
                     break;
 
                 default:
-                    optionFour(forename);
+                    optionFour(); //you solve sudoku
             }
 
             System.out.println("Do you want to proceed?");
@@ -72,23 +71,61 @@ public class DigitalArtefact1
 
 //-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-    private static void optionOne(String forename, String surname)
+    private static void optionOne()
     {
-        System.out.println("Your full name is: " + forename + " " + surname + ".");  
+        System.out.println("The sudoku comes in this format:");  
+        
+        //this grid will be moved elsewhere
+        int[][] empty_grid = {
+            { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+            { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+            { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+            { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+            { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+            { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+            { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+            { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+            { 0, 0, 0, 0, 0, 0, 0, 0, 0 } 
+        };
+
+        print2DArray(empty_grid);
+        System.out.println("where '0' is a placeholder.");
     }
 
-    private static void optionTwo(String employer)
+    private static void optionTwo()
     {
-        System.out.println("Your employer is: " + employer);  
+        System.out.println("b");  
     }
 
-    private static void optionThree(int timeWork)
+    private static void optionThree()
     {
-        System.out.println("Most people work for 35 years, so you have " + (35-timeWork) + " to go.");  
+        System.out.println("c");  
     }
 
-    private static void optionFour(String forename)
+    private static void optionFour()
     {
-        System.out.println("You are great, " + forename + "!");  
+        System.out.println("c");  
+    }
+
+    private static void print2DArray(int[][] grid)  //prints the sudoku in a readable format
+    {
+        /* the lines under this method aren't just to improve readability-
+            the 3x3 grid follows the rules of sudoku */
+        for (int i = 0; i < grid.length; i++)
+        {  
+            if ((i % 3 == 0) && (i != 0))
+            {
+                System.out.println("---------------------");  
+            }
+            for (int j = 0; j < grid[i].length; j++)
+            {   
+                if ((j % 3 == 0) && (j != 0))
+                {
+                    System.out.print("| ");  
+                }
+                System.out.print(grid[i][j] + " ");
+            }
+            System.out.println();
+        }
     }
 }
