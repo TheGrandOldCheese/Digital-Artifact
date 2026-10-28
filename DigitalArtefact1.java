@@ -1,6 +1,7 @@
 import java.util.Scanner;
 
 //this code is an approximate plan, and may not be kept to.
+//CHANGE NAME, CLOSE SCANNER
 
 public class DigitalArtefact1
 {
@@ -8,7 +9,7 @@ public class DigitalArtefact1
     {
 
         //this section acts as an introduction to the code
-        System.out.println("Hello and welcome to the programme. This programme will attempt to attempt to solve your inputted sudoku.");
+        System.out.println("Hello and welcome to the programme.");
         Scanner scanner = new Scanner(System.in);
 
         System.out.println("But first, what is your name?");
@@ -18,7 +19,7 @@ public class DigitalArtefact1
 
 //-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
         //this section serves to give the user options
-        System.out.println("In this programme, you have four choices:\nOption 1: Input a sudoku\nOption 2: Let the computer solve the sudoku\nOption 3: View solved sudoukus\nOption 4: Solve the sudoku yourself ");
+        System.out.println("In this programme, you have four choices:\nOption 1: Input a sudoku\nOption 2: Let the computer solve the sudoku\nOption 3: View solved sudoukus\nOption 4: Solve the sudoku yoursel");
         int option = 0;
         String proceed = "yes";
         
@@ -89,4 +90,3 @@ public class DigitalArtefact1
     {
         System.out.println("c");  
     }
-}
