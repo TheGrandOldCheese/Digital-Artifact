@@ -1,5 +1,8 @@
 import java.util.Scanner;
 
+//testing
+//close scanner at end
+
 public class DigitalArtefact1
 {
     public static void main(String[] args)
