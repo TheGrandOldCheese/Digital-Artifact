@@ -93,22 +93,25 @@ public class DigitalArtefact1
         System.out.println("where '0' is a placeholder.");
 
         //TEST THIS METHOD USING A NON-UNIQUE GRID
-        int stopLoop = -1; //below loop will continue until the user inputs -1
+        int columnNum = -1;  //below loop will continue until the user inputs -1
+        int rowNum = -1;  //below loop will continue until the user inputs -1
 
         System.out.println("Please enter a row and column number to replace with a number between '1' and '9' inclusive.\nInput '-1' at any point to end the loop. ");
 
-        do //FIX THIS- RESET LOOP IF INPUT IS WRONG
+        do 
         {   try
             {
                 System.out.println("Column: ");
-                int columnNum = scanner.nextInt();
+                columnNum = scanner.nextInt();
                 System.out.println("Row: ");
-                int rowNum = scanner.nextInt(); //code immed
+                rowNum = scanner.nextInt(); //code immed
             }catch (Exception e)
             {
-                System.out.println("Please enter a row and column number to replace with a number between '1' and '9' inclusive.");
+                System.out.println("Invalid input. Please enter a row and column number to replace with a number between '1' and '9' inclusive.");
+                scanner.nextLine();  //without this, there would be an infinite loop of the catch and 'Column:'
             }
-        }while(stopLoop!=-1);
+
+        }while((columnNum!=-1) && (rowNum!=-1));
         
         scanner.nextLine(); //ensures that the code does not immediately close after finishing this option
     }
@@ -153,4 +156,3 @@ public class DigitalArtefact1
         }
     }
 }
-
