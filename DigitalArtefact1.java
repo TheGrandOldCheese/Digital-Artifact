@@ -41,7 +41,7 @@ public class DigitalArtefact1
             }
             while(!((option == 1) || (option == 2) || (option == 3) || (option == 4)));
 
-            System.out.println("Thank you, " + forename + ". You have selected option number " + option + ".");
+            System.out.println("Thank you, " + forename + ". You have selected option number " + option + ".\n");
         
             switch(option)
             {
@@ -74,7 +74,7 @@ public class DigitalArtefact1
 
     private static void optionOne(Scanner scanner) //won't be able to take inputs without 'scanner' parameter
     {
-        System.out.println("The sudoku comes in this format:");  
+        System.out.println("The sudoku comes in this format...\n");  
         
         //this grid will be moved elsewhere
         int[][] empty_grid = {
@@ -90,7 +90,7 @@ public class DigitalArtefact1
         };
 
         print2DArray(empty_grid);
-        System.out.println("where '0' is a placeholder.");
+        System.out.println("\n...where '0' is a placeholder.\n");
 
         //TEST THIS METHOD USING A NON-UNIQUE GRID
         int columnNum = -1;  //below loop will continue until the user inputs -1
