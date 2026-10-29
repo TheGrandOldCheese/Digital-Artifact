@@ -3,6 +3,15 @@ import java.util.Scanner;
 //this code is an approximate plan, and may not be kept to.
 //CHANGE NAME, CLOSE SCANNER
 
+class outOfBounds extends Exception  //borrows features from Exception
+{
+    public outOfBounds(String errorMessage)
+    {
+        super(errorMessage);  
+    }
+}
+
+
 public class DigitalArtefact1
 {
     public static void main(String[] args) 
@@ -104,13 +113,21 @@ public class DigitalArtefact1
                 System.out.println("Column: ");
                 columnNum = scanner.nextInt();
                 System.out.println("Row: ");
-                rowNum = scanner.nextInt(); //code immed
-            }catch (Exception e)
+                rowNum = scanner.nextInt(); 
+
+                if ((columnNum>9) || (columnNum<0) || (rowNum>9) || (rowNum<0))
+                    throw new outOfBounds("Please enter a row and column number to replace with a number between '1' and '9' inclusive.");
+            }
+            catch(outOfBounds e) //this catches any numbers outside of 1 and 9, custom exception
             {
-                System.out.println("Invalid input. Please enter a row and column number to replace with a number between '1' and '9' inclusive.");
+                System.out.println("Error: " + e);
+                scanner.nextLine();
+            }
+            catch (Exception e) //this catches the wrong inputs such as a character
+            {
+                System.out.println("Error: inputMismatchException. Please enter a row and column number to replace with a number between '1' and '9' inclusive.");
                 scanner.nextLine();  //without this, there would be an infinite loop of the catch and 'Column:'
             }
-
         }while((columnNum!=-1) && (rowNum!=-1));
         
         scanner.nextLine(); //ensures that the code does not immediately close after finishing this option
