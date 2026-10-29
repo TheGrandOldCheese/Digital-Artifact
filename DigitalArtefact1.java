@@ -3,7 +3,7 @@ import java.util.Scanner;
 //this code is an approximate plan, and may not be kept to.
 //CHANGE NAME, CLOSE SCANNER
 
-class outOfBounds extends Exception  //borrows features from Exception
+class outOfBounds extends Exception  //custom exception
 {
     public outOfBounds(String errorMessage)
     {
@@ -11,23 +11,29 @@ class outOfBounds extends Exception  //borrows features from Exception
     }
 }
 
-
+//-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+      
 public class DigitalArtefact1
 {
-    public static void main(String[] args) 
+    /*I have added a sleep option so the text isn't thrown at the user at once */
+    public static void main(String[] args) throws InterruptedException 
     {
 
         //this section acts as an introduction to the code
         System.out.println("Hello and welcome to the programme.");
         Scanner scanner = new Scanner(System.in);
 
+        Thread.sleep(1000);
         System.out.println("But first, what is your name?");
         String forename = scanner.nextLine();
 
         System.out.println("Welcome to the programme, " + forename + ".\nNow, let's begin...");
+        Thread.sleep(1000);
+        
 
 //-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
         //this section serves to give the user options
+        Thread.sleep(1500);
         System.out.println("In this programme, you have four choices:\nOption 1: Input a sudoku\nOption 2: Let the computer solve the sudoku\nOption 3: View solved sudokus\nOption 4: Solve the sudoku yourself");
         int option = 0;
         String proceed = "yes";
@@ -51,6 +57,7 @@ public class DigitalArtefact1
             while(!((option == 1) || (option == 2) || (option == 3) || (option == 4)));
 
             System.out.println("Thank you, " + forename + ". You have selected option number " + option + ".\n");
+            Thread.sleep(1500);
         
             switch(option)
             {
@@ -81,12 +88,13 @@ public class DigitalArtefact1
 
 //-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-    private static void optionOne(Scanner scanner) //won't be able to take inputs without 'scanner' parameter
+    private static void optionOne(Scanner scanner) throws InterruptedException //won't be able to take inputs without 'scanner' parameter
     {
         System.out.println("The sudoku comes in this format...\n");  
+        Thread.sleep(1500);
         
         //this grid will be moved elsewhere
-        int[][] empty_grid = {
+        int[][] sudoku_grid = {
             { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
             { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
             { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
@@ -98,8 +106,10 @@ public class DigitalArtefact1
             { 0, 0, 0, 0, 0, 0, 0, 0, 0 } 
         };
 
-        print2DArray(empty_grid);
+        print2DArray(sudoku_grid);
+        Thread.sleep(1000);
         System.out.println("\n...where '0' is a placeholder.\n");
+        Thread.sleep(1000);
 
         //TEST THIS METHOD USING A NON-UNIQUE GRID
         int columnNum = -1;  //below loop will continue until the user inputs -1
@@ -116,22 +126,38 @@ public class DigitalArtefact1
                 rowNum = scanner.nextInt(); 
 
                 if ((columnNum>9) || (columnNum<0) || (rowNum>9) || (rowNum<0))
-                    throw new outOfBounds("Please enter a row and column number to replace with a number between '1' and '9' inclusive.");
+                    throw new outOfBounds("Please enter two indexes to replace with a number between '1' and '9' inclusive.");
             }
-            catch(outOfBounds e) //this catches any numbers outside of 1 and 9, custom exception
+            catch(outOfBounds e) //this catches any numbers outside of 1 and 9
             {
                 System.out.println("Error: " + e);
                 scanner.nextLine();
             }
             catch (Exception e) //this catches the wrong inputs such as a character
             {
-                System.out.println("Error: inputMismatchException. Please enter a row and column number to replace with a number between '1' and '9' inclusive.");
+                System.out.println("Error: inputMismatchException. Please enter two indexes to replace with a number between '1' and '9' inclusive.");
                 scanner.nextLine();  //without this, there would be an infinite loop of the catch and 'Column:'
             }
+
+            //once the inputs pass the exception handling, it is time to swap out the '0's with the numbers...
+            System.out.println("\nWhat number would you like to replace " + sudoku_grid[columnNum][rowNum] + " with?");
+            int newNum = scanner.nextInt();
+            sudoku_grid[columnNum][rowNum] = newNum; //ADD outOfBounds HERE
+
+            System.out.println("Thank you. The switch has been made.\n");
+            Thread.sleep(1000);
+
+            System.out.println("Please see the current board:");
+            print2DArray(sudoku_grid);
+            Thread.sleep(2000);
+
+
         }while((columnNum!=-1) && (rowNum!=-1));
         
         scanner.nextLine(); //ensures that the code does not immediately close after finishing this option
     }
+
+//-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
     private static void optionTwo()
     {
@@ -155,13 +181,13 @@ public class DigitalArtefact1
         /* formatting the sudoku board into several 3x3 grids
             helps with solving the board */
 
-        for (int i = 0; i < grid.length; i++)
+        for (int i = 0; i < grid.length; i++) //rows
         {  
             if ((i % 3 == 0) && (i != 0))
             {
                 System.out.println("---------------------");  
             }
-            for (int j = 0; j < grid[i].length; j++)
+            for (int j = 0; j < grid[i].length; j++) //columns
             {   
                 if ((j % 3 == 0) && (j != 0))
                 {
@@ -173,3 +199,5 @@ public class DigitalArtefact1
         }
     }
 }
+
+
