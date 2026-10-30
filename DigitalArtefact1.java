@@ -1,7 +1,6 @@
 import java.util.Scanner;
 
-//this code is an approximate plan, and may not be kept to.
-//CHANGE NAME, CLOSE SCANNER
+//CHANGE NAME
 
 class outOfBounds extends Exception  //custom exception
 {
@@ -17,8 +16,8 @@ public class DigitalArtefact1
 {
     public static void main(String[] args)
     {
-
         //this section acts as an introduction to the code
+
         System.out.println("Hello and welcome to the programme.");
         Scanner scanner = new Scanner(System.in);
 
@@ -113,14 +112,13 @@ public class DigitalArtefact1
         do 
         {   try
             {
-
                 System.out.println("Column: ");
                 columnNum = scanner.nextInt();
                 System.out.println("Row: ");
                 rowNum = scanner.nextInt(); 
                 scanner.nextLine();
 
-                if ((columnNum>=9) || (columnNum<0) || (rowNum>=9) || (rowNum<0))
+                if ((columnNum>8) || (columnNum<-1) || (rowNum>8) || (rowNum<-1))
                     throw new outOfBounds("please enter two indexes to replace with a number between '1' and '9' inclusive.");
             }
             catch(outOfBounds e) //this catches any numbers outside of 1 and 9
@@ -128,7 +126,7 @@ public class DigitalArtefact1
                 System.out.println("Error, " + e);
                 continue;
             }
-            catch (Exception e) //this catches the wrong inputs such as a character
+            catch(Exception e) //this catches the wrong inputs such as a character
             {
                 System.out.println("Error, inputMismatchException: please enter two indexes to replace with a number between '1' and '9' inclusive.");
                 scanner.nextLine();  //without this, there would be an infinite loop of the catch and 'Column:'
@@ -137,7 +135,8 @@ public class DigitalArtefact1
 
             //once the inputs pass the exception handling, it is time to swap out the '0's with the numbers...
             System.out.println("\nWhat number would you like to replace " + sudoku_grid[columnNum][rowNum] + " with?");
-            int newNum = 1;
+            int newNum = 0;
+
             try
             {
                 newNum = scanner.nextInt();
@@ -147,14 +146,20 @@ public class DigitalArtefact1
             catch(outOfBounds e)
             {
                 System.out.println("Error, " + e);
+                continue;
+            }
+            catch(Exception e)
+            {
+                System.out.println("Error, inputMismatchException: please enter two indexes to replace with a number between '1' and '9' inclusive.");
                 scanner.nextLine();
+                continue;
             }
 
-            sudoku_grid[rowNum][columnNum] = newNum; //ADD outOfBounds HERE
+            sudoku_grid[rowNum][columnNum] = newNum; 
 
             System.out.println("Thank you. The switch has been made.\n");
 
-            System.out.println("Please see the current board:");
+            System.out.println("Please see the current board:\n");
             print2DArray(sudoku_grid);
 
 
@@ -167,8 +172,10 @@ public class DigitalArtefact1
 
     private static void optionTwo()
     {
-        System.out.println("b");  
+        System.out.println("Searching for a sudoku grid...");  
     }
+
+//-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
     private static void optionThree()
     {
