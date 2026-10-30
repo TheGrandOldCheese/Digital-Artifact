@@ -126,7 +126,6 @@ public class DigitalArtefact1
             catch(outOfBounds e) //this catches any numbers outside of 1 and 9
             {
                 System.out.println("Error, " + e);
-                scanner.nextLine();
                 continue;
             }
             catch (Exception e) //this catches the wrong inputs such as a character
