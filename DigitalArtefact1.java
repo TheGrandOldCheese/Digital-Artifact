@@ -15,25 +15,22 @@ class outOfBounds extends Exception  //custom exception
       
 public class DigitalArtefact1
 {
-    /*I have added a sleep option so the text isn't thrown at the user at once */
-    public static void main(String[] args) throws InterruptedException 
+    public static void main(String[] args)
     {
 
         //this section acts as an introduction to the code
         System.out.println("Hello and welcome to the programme.");
         Scanner scanner = new Scanner(System.in);
 
-        Thread.sleep(1000);
         System.out.println("But first, what is your name?");
         String forename = scanner.nextLine();
 
         System.out.println("Welcome to the programme, " + forename + ".\nNow, let's begin...");
-        Thread.sleep(1000);
         
 
 //-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
         //this section serves to give the user options
-        Thread.sleep(1500);
+
         System.out.println("In this programme, you have four choices:\nOption 1: Input a sudoku\nOption 2: Let the computer solve the sudoku\nOption 3: View solved sudokus\nOption 4: Solve the sudoku yourself");
         int option = 0;
         String proceed = "yes";
@@ -57,7 +54,6 @@ public class DigitalArtefact1
             while(!((option == 1) || (option == 2) || (option == 3) || (option == 4)));
 
             System.out.println("Thank you, " + forename + ". You have selected option number " + option + ".\n");
-            Thread.sleep(1500);
         
             switch(option)
             {
@@ -88,10 +84,9 @@ public class DigitalArtefact1
 
 //-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-    private static void optionOne(Scanner scanner) throws InterruptedException //won't be able to take inputs without 'scanner' parameter
+    private static void optionOne(Scanner scanner)  //won't be able to take inputs without 'scanner' parameter
     {
         System.out.println("The sudoku comes in this format...\n");  
-        Thread.sleep(1500);
         
         //this grid will be moved elsewhere
         int[][] sudoku_grid = {
@@ -107,9 +102,7 @@ public class DigitalArtefact1
         };
 
         print2DArray(sudoku_grid);
-        Thread.sleep(1000);
         System.out.println("\n...where '0' is a placeholder.\n");
-        Thread.sleep(1000);
 
         //TEST THIS METHOD USING A NON-UNIQUE GRID
         int columnNum = -1;  //below loop will continue until the user inputs -1
@@ -120,36 +113,50 @@ public class DigitalArtefact1
         do 
         {   try
             {
+
                 System.out.println("Column: ");
                 columnNum = scanner.nextInt();
                 System.out.println("Row: ");
                 rowNum = scanner.nextInt(); 
+                scanner.nextLine();
 
-                if ((columnNum>9) || (columnNum<0) || (rowNum>9) || (rowNum<0))
-                    throw new outOfBounds("Please enter two indexes to replace with a number between '1' and '9' inclusive.");
+                if ((columnNum>=9) || (columnNum<0) || (rowNum>=9) || (rowNum<0))
+                    throw new outOfBounds("please enter two indexes to replace with a number between '1' and '9' inclusive.");
             }
             catch(outOfBounds e) //this catches any numbers outside of 1 and 9
             {
-                System.out.println("Error: " + e);
+                System.out.println("Error, " + e);
                 scanner.nextLine();
+                continue;
             }
             catch (Exception e) //this catches the wrong inputs such as a character
             {
-                System.out.println("Error: inputMismatchException. Please enter two indexes to replace with a number between '1' and '9' inclusive.");
+                System.out.println("Error, inputMismatchException: please enter two indexes to replace with a number between '1' and '9' inclusive.");
                 scanner.nextLine();  //without this, there would be an infinite loop of the catch and 'Column:'
+                continue;
             }
 
             //once the inputs pass the exception handling, it is time to swap out the '0's with the numbers...
             System.out.println("\nWhat number would you like to replace " + sudoku_grid[columnNum][rowNum] + " with?");
-            int newNum = scanner.nextInt();
-            sudoku_grid[columnNum][rowNum] = newNum; //ADD outOfBounds HERE
+            int newNum = 1;
+            try
+            {
+                newNum = scanner.nextInt();
+                if ((newNum<0) || (newNum>9))
+                    throw new outOfBounds("please enter a number between '1' and '9'");
+            }
+            catch(outOfBounds e)
+            {
+                System.out.println("Error, " + e);
+                scanner.nextLine();
+            }
+
+            sudoku_grid[rowNum][columnNum] = newNum; //ADD outOfBounds HERE
 
             System.out.println("Thank you. The switch has been made.\n");
-            Thread.sleep(1000);
 
             System.out.println("Please see the current board:");
             print2DArray(sudoku_grid);
-            Thread.sleep(2000);
 
 
         }while((columnNum!=-1) && (rowNum!=-1));
@@ -199,5 +206,3 @@ public class DigitalArtefact1
         }
     }
 }
-
-
