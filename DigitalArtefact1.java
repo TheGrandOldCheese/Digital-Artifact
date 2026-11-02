@@ -88,18 +88,9 @@ public class DigitalArtefact1
         System.out.println("The sudoku comes in this format...\n");  
         
         //this grid will be moved elsewhere
-        int[][] sudoku_grid = {
-            { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-            { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-            { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-            { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-            { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-            { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-            { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-            { 0, 0, 0, 0, 0, 0, 0, 0, 0 },
-            { 0, 0, 0, 0, 0, 0, 0, 0, 0 } 
-        };
-
+        int[][] sudoku_grid;
+        sudoku_grid = new int[8][8];
+        
         print2DArray(sudoku_grid);
         System.out.println("\n...where '0' is a placeholder.\n");
 
