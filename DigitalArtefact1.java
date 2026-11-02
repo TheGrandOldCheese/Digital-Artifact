@@ -89,7 +89,7 @@ public class DigitalArtefact1
         
         //this grid will be moved elsewhere
         int[][] sudoku_grid;
-        sudoku_grid = new int[8][8];
+        sudoku_grid = new int[9][9];
         
         print2DArray(sudoku_grid);
         System.out.println("\n...where '0' is a placeholder.\n");
