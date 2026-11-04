@@ -95,11 +95,11 @@ public class DigitalArtefact1
         System.out.println("\n...where '0' is a placeholder.\n");
 
         //TEST THIS METHOD USING A NON-UNIQUE GRID
-        int columnNum = 0;  //below loop will continue until the user inputs -1
-        int rowNum = 0;  //below loop will continue until the user inputs -1
+        int columnNum = -1;  //below loop will continue until the user inputs -1
+        int rowNum = -1;  //below loop will continue until the user inputs -1
         String proceedOptionOne = "";
 
-        System.out.println("Please enter a row and column number to replace with a number between '1' and '9' inclusive.");
+        System.out.println("Please enter a row and column number to replace with a number between '1' and '9' inclusive.\nInput '-1' at any point to end the loop. ");
 
         while(!(proceedOptionOne.equals("no"))) 
         {   try
@@ -110,7 +110,7 @@ public class DigitalArtefact1
                 rowNum = scanner.nextInt(); 
                 scanner.nextLine();
 
-                if ((columnNum>8) || (columnNum<0) || (rowNum>8) || (rowNum<0))
+                if ((columnNum>8) || (columnNum<-1) || (rowNum>8) || (rowNum<-1))
                     throw new outOfBounds("please enter two indexes to replace with a number between '1' and '9' inclusive.");
             }
             catch(outOfBounds e) //this catches any numbers outside of 1 and 9
@@ -154,8 +154,8 @@ public class DigitalArtefact1
             System.out.println("Please see the current board:\n");
             print2DArray(sudoku_grid);
 
+            System.out.println("\nDo you want to continue with option one?");
             scanner.nextLine();
-            System.out.println("Do you want to input any more numbers?");
             proceedOptionOne = scanner.nextLine();
             proceedOptionOne = proceedOptionOne.toLowerCase();
         }
