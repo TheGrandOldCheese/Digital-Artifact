@@ -104,7 +104,7 @@ public class DigitalArtefact1
         int rowNum = -1;  //below loop will continue until the user inputs -1
         String proceedOptionOne = "";
 
-        System.out.println("Please enter a row and column number to replace with a number between '1' and '9' inclusive.\nInput '-1' at any point to end the loop. ");
+        System.out.println("Please enter a row and column number to replace with a number between '1' and '9' inclusive.");
 
         while(!(proceedOptionOne.equals("no"))) 
         {   try
@@ -115,7 +115,7 @@ public class DigitalArtefact1
                 rowNum = scanner.nextInt(); 
                 scanner.nextLine();
 
-                if ((columnNum>8) || (columnNum<-1) || (rowNum>8) || (rowNum<-1))
+                if ((columnNum>8) || (columnNum<0) || (rowNum>8) || (rowNum<0))
                     throw new outOfBounds("please enter two indexes to replace with a number between '1' and '9' inclusive.");
             }
             catch(outOfBounds e) //this catches any numbers outside of 1 and 9
@@ -226,21 +226,32 @@ public class DigitalArtefact1
 
                         String[] cols = line.split(",");
                         for(String c : cols)
-                        {
+                        {   
                             tempBoard[row][column] = Integer.parseInt(c);
+                            System.out.println(tempBoard[row][column]); 
                             column++;
                         }
                         row++;
                     }
-                    reader.close();
+                    reader.close(); 
                 }
                 catch (IOException e)
                 {
                     System.out.println("Error reading file.");
-                }   
+                    return;
+                }
+
             }
 
-        //print2DArray(tempBoard);
+
+            for (int i = 0; i < tempBoard.length; i++) //temp until I figure out what's wrong
+                {
+                    for (int j = 0; j < tempBoard[i].length; j++) 
+                        {
+                            System.out.print(tempBoard[i][j] + " ");
+                        }
+                        System.out.println();
+                }
     }
     
 
