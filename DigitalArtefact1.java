@@ -1,5 +1,7 @@
 import java.io.BufferedWriter;
+import java.io.BufferedReader;
 import java.io.FileWriter;
+import java.io.FileReader;
 import java.io.IOException;
 import java.util.Scanner;
 
@@ -64,7 +66,7 @@ public class DigitalArtefact1
                     break;
             
                 case 2:
-                    optionTwo(); //computer solve sudoku
+                    optionTwo(scanner); //computer solve sudoku
                     break;
             
                 case 3:
@@ -75,7 +77,7 @@ public class DigitalArtefact1
                     optionFour(); //you solve sudoku
             }
 
-            System.out.println("Do you want to proceed?");
+            System.out.println("Do you want to proceed with the programme?");
             proceed = scanner.nextLine();
             proceed = proceed.toLowerCase();
         }
@@ -166,57 +168,90 @@ public class DigitalArtefact1
         
         scanner.nextLine();  //ensures that the code does not immediately close after finishing this option
         
+
         System.out.println("\nWhat would you like to call this sudoku?"); //
 
         String sudokuName = scanner.nextLine();
 
-        StringBuilder builder = new StringBuilder(); //is there a way to combine this with print2DArray?
-        {
-            for (int i = 0; i < sudokuGrid.length; i++) //row
-        {
-            if ((i % 3 == 0) && (i != 0))
-                {
-                    builder.append("---------------------\n");  
-                }
-                for (int j = 0; j < sudokuGrid[i].length; j++) //column
-                {   
-                    if ((j % 3 == 0) && (j != 0))
-                        {
-                            builder.append("| ");  
-                        }   
-                        builder.append(sudokuGrid[i][j] + " ");
-                }
-                builder.append("\n");
+        StringBuilder builder = new StringBuilder(); 
+        for(int i = 0; i < sudokuGrid.length; i++)  //row
+            {
+                for(int j = 0; j < sudokuGrid.length; j++) //column
+                    {
+                        builder.append(sudokuGrid[i][j]+""); //appends to the output string...
+                        if(j < sudokuGrid.length - 1) //...if it isn't the last row element
+                            builder.append(",");  //separates numbers by commas (useful for reading file in option 2)
+                    }
+                    builder.append("\n"); //new line
             }
             try
             {
                 BufferedWriter writer = new BufferedWriter(new FileWriter(sudokuName + ".txt"));
                 writer.write(builder.toString());  //saves the string representation of the board
                 writer.close();
-                System.out.println("\nThe file " + sudokuName + ".txt has been saved. Happy puzzling!");
+                System.out.println("\nThe file " + sudokuName + ".txt has been saved. Happy puzzling!\nReturning to the main menu...");
             }
             catch(IOException e)
             {
                 System.out.println("Error writing file.");
             }
         }   
-    }
+    
 
 //-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-    private static void optionTwo()
+    private static void optionTwo(Scanner scanner)  //computer solve
     {
-        System.out.println("Searching for a sudoku grid...");  
+        System.out.println("This option can only be accessed if if you have written a file using the first option.");
+        System.out.println("If you do have a saved, uncompleted file, enter its name. For example, 'sudoku.txt'. Else, enter 'menu'.");
+        String fileName = scanner.nextLine();
+        fileName = fileName.toLowerCase();
+        int[][] tempBoard = new int[9][9];
+        String line = "";
+
+        if(fileName.contains("menu"))
+            {
+                System.out.println("Returning to the main menu...");
+                return;   
+            }
+        
+        else
+            {
+                try(BufferedReader reader = new BufferedReader(new FileReader(fileName)))
+                {
+                    while((line = reader.readLine()) != null)
+                    {
+                        int row = 0;
+                        int column = 0;
+
+                        String[] cols = line.split(",");
+                        for(String c : cols)
+                        {
+                            tempBoard[row][column] = Integer.parseInt(c);
+                            column++;
+                        }
+                        row++;
+                    }
+                    reader.close();
+                }
+                catch (IOException e)
+                {
+                    System.out.println("Error reading file.");
+                }   
+            }
+
+        //print2DArray(tempBoard);
     }
+    
 
 //-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-    private static void optionThree()
+    private static void optionThree()  //view solved
     {
         System.out.println("c");  
     }
 
-    private static void optionFour()
+    private static void optionFour()  //player solve
     {
         System.out.println("c");  
     }
