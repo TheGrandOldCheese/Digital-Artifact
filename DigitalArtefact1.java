@@ -1,3 +1,6 @@
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.Scanner;
 
 //CHANGE NAME
@@ -88,10 +91,10 @@ public class DigitalArtefact1
         System.out.println("The sudoku comes in this format...\n");  
         
         //this grid will be moved elsewhere
-        int[][] sudoku_grid;
-        sudoku_grid = new int[9][9];
+        int[][] sudokuGrid;
+        sudokuGrid = new int[9][9];
         
-        print2DArray(sudoku_grid);
+        print2DArray(sudokuGrid);
         System.out.println("\n...where '0' is a placeholder.\n");
 
         //TEST THIS METHOD USING A NON-UNIQUE GRID
@@ -126,7 +129,7 @@ public class DigitalArtefact1
             }
 
             //once the inputs pass the exception handling, it is time to swap out the '0's with the numbers...
-            System.out.println("\nWhat number would you like to replace " + sudoku_grid[columnNum][rowNum] + " with?");
+            System.out.println("\nWhat number would you like to replace " + sudokuGrid[columnNum][rowNum] + " with?");
             int newNum = 0;
 
             try
@@ -147,20 +150,56 @@ public class DigitalArtefact1
                 continue;
             }
 
-            sudoku_grid[rowNum][columnNum] = newNum; 
+            sudokuGrid[rowNum][columnNum] = newNum; 
 
             System.out.println("Thank you. The switch has been made.\n");
+            scanner.nextLine(); //how to get rid of gap???
+             
 
             System.out.println("Please see the current board:\n");
-            print2DArray(sudoku_grid);
+            print2DArray(sudokuGrid);
 
             System.out.println("\nDo you want to continue with option one?");
-            scanner.nextLine();
             proceedOptionOne = scanner.nextLine();
             proceedOptionOne = proceedOptionOne.toLowerCase();
         }
         
-        scanner.nextLine(); //ensures that the code does not immediately close after finishing this option
+        scanner.nextLine();  //ensures that the code does not immediately close after finishing this option
+        
+        System.out.println("\nWhat would you like to call this sudoku?"); //
+
+        String sudokuName = scanner.nextLine();
+
+        StringBuilder builder = new StringBuilder(); //is there a way to combine this with print2DArray?
+        {
+            for (int i = 0; i < sudokuGrid.length; i++) //row
+        {
+            if ((i % 3 == 0) && (i != 0))
+                {
+                    builder.append("---------------------\n");  
+                }
+                for (int j = 0; j < sudokuGrid[i].length; j++) //column
+                {   
+                    if ((j % 3 == 0) && (j != 0))
+                        {
+                            builder.append("| ");  
+                        }   
+                        builder.append(sudokuGrid[i][j] + " ");
+                }
+                builder.append("\n");
+            }
+            try
+            {
+                BufferedWriter writer = new BufferedWriter(new FileWriter(sudokuName + ".txt"));
+                writer.write(builder.toString());  //saves the string representation of the board
+                writer.close();
+                System.out.println("\nThe file " + sudokuName + ".txt has been saved. Happy puzzling!");
+            }
+            catch(IOException e)
+            {
+                System.out.println("Error writing file.");
+            }
+        }   
     }
 
 //-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
