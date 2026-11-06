@@ -219,17 +219,15 @@ public class DigitalArtefact1
             {
                 try(BufferedReader reader = new BufferedReader(new FileReader(fileName)))
                 {
+                    int row = 0;
                     while((line = reader.readLine()) != null)
                     {
-                        int row = 0;
-                        int column = 0;
-
                         String[] cols = line.split(",");
-                        for(String c : cols)
-                        {   
-                            tempBoard[row][column] = Integer.parseInt(c);
-                            System.out.println(tempBoard[row][column]); 
-                            column++;
+                        int col = 0;
+                        for(String c: cols)
+                        {
+                            tempBoard[row][col] = Integer.parseInt(c);
+                            col++;
                         }
                         row++;
                     }
@@ -240,18 +238,7 @@ public class DigitalArtefact1
                     System.out.println("Error reading file.");
                     return;
                 }
-
             }
-
-
-            for (int i = 0; i < tempBoard.length; i++) //temp until I figure out what's wrong
-                {
-                    for (int j = 0; j < tempBoard[i].length; j++) 
-                        {
-                            System.out.print(tempBoard[i][j] + " ");
-                        }
-                        System.out.println();
-                }
     }
     
 
@@ -291,4 +278,5 @@ public class DigitalArtefact1
             System.out.println();
         }
     }
+}
 }
