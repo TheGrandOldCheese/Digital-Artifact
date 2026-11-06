@@ -3,6 +3,7 @@ import java.io.BufferedReader;
 import java.io.FileWriter;
 import java.io.FileReader;
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.Scanner;
 
 //CHANGE NAME
@@ -92,7 +93,6 @@ public class DigitalArtefact1
     {
         System.out.println("The sudoku comes in this format...\n");  
         
-        //this grid will be moved elsewhere
         int[][] sudokuGrid;
         sudokuGrid = new int[9][9];
         
@@ -206,8 +206,9 @@ public class DigitalArtefact1
         System.out.println("If you do have a saved, uncompleted file, enter its name. For example, 'sudoku.txt'. Else, enter 'menu'.");
         String fileName = scanner.nextLine();
         fileName = fileName.toLowerCase();
+        
         int[][] tempBoard = new int[9][9];
-        String line = "";
+
 
         if(fileName.contains("menu"))
             {
@@ -217,31 +218,21 @@ public class DigitalArtefact1
         
         else
             {
-                try(BufferedReader reader = new BufferedReader(new FileReader(fileName)))
-                {
-                    int row = 0;
-                    while((line = reader.readLine()) != null)
-                    {
-                        String[] cols = line.split(",");
-                        int col = 0;
-                        for(String c: cols)
-                        {
-                            tempBoard[row][col] = Integer.parseInt(c);
-                            col++;
-                        }
-                        row++;
-                    }
-                    reader.close(); 
-                }
-                catch (IOException e)
-                {
-                    System.out.println("Error reading file.");
-                    return;
-                }
+                fileIntoSudokuGrid(fileName, tempBoard);
+                /*is there a better way of returning to main 
+                    if an error is caught?*/
             }
+
+            
+        int[][] empty = new int[9][9]; //initialise empty 2D array
+        boolean emptyCheck = Arrays.deepEquals(empty, tempBoard); //if tempBoard is 'empty' (doesn't exist in the files)...
+        if (emptyCheck == true)
+        {
+            return;  //...the code will return to main
+        }
+
     }
     
-
 //-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
     private static void optionThree()  //view solved
@@ -278,5 +269,32 @@ public class DigitalArtefact1
             System.out.println();
         }
     }
-}
+
+//-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    private static int[][] fileIntoSudokuGrid(String fileName, int[][] tempBoard)
+    {
+        try(BufferedReader reader = new BufferedReader(new FileReader(fileName)))
+        {
+            String line = "";
+            int row = 0;
+            while((line = reader.readLine()) != null)
+            {
+                String[] cols = line.split(","); //puts file into a long, single list
+                int column = 0;
+                for(String c: cols)
+                {
+                    tempBoard[row][column] = Integer.parseInt(c); //converts String to primitive int
+                    column++;
+                }
+                row++;
+            }
+            reader.close(); 
+        }
+        catch (IOException e)
+        {
+            System.out.println("Error reading file.");
+        }
+        return tempBoard;
+    }
 }
