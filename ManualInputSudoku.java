@@ -13,35 +13,31 @@ public class ManualInputSudoku {
         System.out.println("\n...where '0' is a placeholder.\n");
 
         //TEST THIS METHOD USING A NON-UNIQUE GRID
-        int columnNum = -1;  //below loop will continue until the user inputs -1
-        int rowNum = -1;  //below loop will continue until the user inputs -1
+        int columnNum = 0;
+        int rowNum = 0; 
         String proceedOptionOne = "";
 
         System.out.println("Please enter a row and column number to replace with a number between '1' and '9' inclusive.");
         //try catch function
         while(!(proceedOptionOne.equals("no"))) 
-        {   try
-            {
+        {
                 System.out.println("Column: ");
-                columnNum = scanner.nextInt();
-                System.out.println("Row: ");
-                rowNum = scanner.nextInt(); 
+                columnNum = GeneralisedExceptionHandling.inputMismatchExceptionCheck(scanner);
+                
+                System.out.println("Row: "); 
+                GeneralisedExceptionHandling.inputMismatchExceptionCheck(scanner);
+                rowNum = GeneralisedExceptionHandling.inputMismatchExceptionCheck(scanner);
                 scanner.nextLine();
 
-                if ((columnNum>8) || (columnNum<0) || (rowNum>8) || (rowNum<0))
-                    throw new outOfBounds("please enter two indexes to replace with a number between '1' and '9' inclusive.");
-            }
-            catch(outOfBounds e) //this catches any numbers outside of 1 and 9
-            {
-                System.out.println("Error, " + e);
-                continue;
-            }
-            catch(Exception e) //this catches the wrong inputs such as a character
-            {
-                System.out.println("Error, inputMismatchException: please enter two indexes to replace with a number between '1' and '9' inclusive.");
-                scanner.nextLine();  //without this, there would be an infinite loop of the catch and 'Column:'
-                continue;
-            }
+            //    if ((columnNum>8) || (columnNum<0) || (rowNum>8) || (rowNum<0))
+            //        throw new outOfBounds("please enter two indexes to replace with a number between '1' and '9' inclusive.");
+            //}
+            //catch(outOfBounds e) //this catches any numbers outside of 1 and 9
+            //{
+            //    System.out.println("Error, " + e);
+            //    continue;
+            //}
+
 
             //once the inputs pass the exception handling, it is time to swap out the '0's with the numbers...
             System.out.println("\nWhat number would you like to replace " + sudokuGrid[columnNum][rowNum] + " with?");
