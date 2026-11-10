@@ -25,7 +25,6 @@ public class ManualInputSudoku {
                 columnNum = GeneralisedExceptionHandling.inputMismatchExceptionCheck(scanner);
                 
                 System.out.println("Row: "); 
-                GeneralisedExceptionHandling.inputMismatchExceptionCheck(scanner);
                 rowNum = GeneralisedExceptionHandling.inputMismatchExceptionCheck(scanner);
                 scanner.nextLine();
 
