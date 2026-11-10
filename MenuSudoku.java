@@ -4,18 +4,6 @@ public class MenuSudoku
 {
     public static void mainMenu()
     {
-        //this section acts as an introduction to the code
-
-        System.out.println("Hello and welcome to the programme.");
-        Scanner scanner = new Scanner(System.in);
-
-        System.out.println("But first, what is your name?");
-        String forename = scanner.nextLine();
-
-        System.out.println("Welcome to the programme, " + forename + ".\nNow, let's begin...");
-        
-
-//-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
         //this section serves to give the user options
 
         System.out.println("In this programme, you have four choices:\nOption 1: Input a sudoku\nOption 2: Let the computer solve the sudoku\nOption 3: View solved sudokus\nOption 4: Solve the sudoku yourself");
