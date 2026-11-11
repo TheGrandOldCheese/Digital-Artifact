@@ -42,23 +42,25 @@ public class ManualInputSudoku {
             System.out.println("\nWhat number would you like to replace " + sudokuGrid[columnNum][rowNum] + " with?");
             int newNum = 0;
 
-            try
-            {
-                newNum = scanner.nextInt();
-                if ((newNum<0) || (newNum>9))
-                    throw new outOfBounds("please enter a number between '1' and '9'");
-            }
-            catch(outOfBounds e)
-            {
-                System.out.println("Error, " + e);
-                continue;
-            }
-            catch(Exception e)
-            {
-                System.out.println("Error, inputMismatchException: please enter two indexes to replace with a number between '1' and '9' inclusive.");
-                scanner.nextLine();
-                continue;
-            }
+            newNum = GeneralisedExceptionHandling.inputMismatchExceptionCheck(scanner);
+
+            //try
+            //{
+            //    newNum = scanner.nextInt();
+            //    if ((newNum<0) || (newNum>9))
+            //        throw new outOfBounds("please enter a number between '1' and '9'");
+            //}
+            //catch(outOfBounds e)
+            //{
+            //    System.out.println("Error, " + e);
+            //    continue;
+            //}
+            //catch(Exception e)
+            //{
+            //    System.out.println("Error, inputMismatchException: please enter two indexes to replace with a number between '1' and '9' inclusive.");
+            //    scanner.nextLine();
+            //    continue;
+            //}
 
             sudokuGrid[rowNum][columnNum] = newNum; 
 
