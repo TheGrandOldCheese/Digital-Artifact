@@ -29,7 +29,8 @@ public class MenuSudoku
             while(!((option == 1) || (option == 2) || (option == 3) || (option == 4)));
 
             System.out.println("Thank you, " + forename + ". You have selected option number " + option + ".\n");
-        
+            scanner.nextLine();
+            
             switch(option)
             {
                 case 1:
