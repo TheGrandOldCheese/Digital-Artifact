@@ -14,10 +14,9 @@ public class GeneralisedExceptionHandling
     }
     catch(Exception e)
     {
-      System.out.println("Error, inputMismatchException: please enter two indexes to replace with a number between '1' and '9' inclusive.");
+      System.out.println("Error, inputMismatchException");
       scanner.nextLine();  //without this, there would be an infinite loop of the catch and 'Column:'
       checkState = true;
-      //continue;
     }
 
     if (checkState)  //if an error is found...
@@ -29,3 +28,4 @@ public class GeneralisedExceptionHandling
     
   }
 }
+
