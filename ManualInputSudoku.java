@@ -23,19 +23,12 @@ public class ManualInputSudoku {
         {
                 System.out.println("Column: ");
                 columnNum = GeneralisedExceptionHandling.inputMismatchExceptionCheck(scanner);
+                GeneralisedExceptionHandling.outOfBoundsCheck(scanner, columnNum);
                 
                 System.out.println("Row: "); 
                 rowNum = GeneralisedExceptionHandling.inputMismatchExceptionCheck(scanner);
+                GeneralisedExceptionHandling.outOfBoundsCheck(scanner, rowNum);
                 scanner.nextLine();
-
-            //    if ((columnNum>8) || (columnNum<0) || (rowNum>8) || (rowNum<0))
-            //        throw new outOfBounds("please enter two indexes to replace with a number between '1' and '9' inclusive.");
-            //}
-            //catch(outOfBounds e) //this catches any numbers outside of 1 and 9
-            //{
-            //    System.out.println("Error, " + e);
-            //    continue;
-            //}
 
 
             //once the inputs pass the exception handling, it is time to swap out the '0's with the numbers...
@@ -43,24 +36,7 @@ public class ManualInputSudoku {
             int newNum = 0;
 
             newNum = GeneralisedExceptionHandling.inputMismatchExceptionCheck(scanner);
-
-            //try
-            //{
-            //    newNum = scanner.nextInt();
-            //    if ((newNum<0) || (newNum>9))
-            //        throw new outOfBounds("please enter a number between '1' and '9'");
-            //}
-            //catch(outOfBounds e)
-            //{
-            //    System.out.println("Error, " + e);
-            //    continue;
-            //}
-            //catch(Exception e)
-            //{
-            //    System.out.println("Error, inputMismatchException: please enter two indexes to replace with a number between '1' and '9' inclusive.");
-            //    scanner.nextLine();
-            //    continue;
-            //}
+            GeneralisedExceptionHandling.outOfBoundsCheck(scanner, newNum);
 
             sudokuGrid[rowNum][columnNum] = newNum; 
 
