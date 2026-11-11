@@ -22,14 +22,7 @@ public class MenuSudoku
             do
             {
                 System.out.println("Please select the options, from 1 to 4.");
-                try
-                {
-                    option = scanner.nextInt();
-                }
-                catch(Exception e) 
-                {
-                    System.out.println("Please enter a number between 1 and 4."); //exceptions are caught here
-                }
+                option = GeneralisedExceptionHandling.inputMismatchExceptionCheck(scanner);
 
                 scanner.nextLine();
             }
