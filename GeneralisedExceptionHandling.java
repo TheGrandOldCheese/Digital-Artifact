@@ -6,23 +6,23 @@ public class GeneralisedExceptionHandling
   public static int inputMismatchExceptionCheck(Scanner scanner)
   {
     int value = 0;
-    boolean checkState = false; //this determines whether an exception has been caught
+    boolean checkState = false;
     
-    try 
+    do
     {
-      value = scanner.nextInt();
-    }
-    catch(Exception e)
-    {
-      System.out.println("Error, inputMismatchException");
-      scanner.nextLine();
-      checkState = true;
-    }
+      try 
+      {
+        value = scanner.nextInt();
+        scanner.nextLine();
+        checkState = true;
+      }
+      catch(Exception e)
+      {
+        System.out.println("Error, inputMismatchException");
+        scanner.nextLine();
+      }
+    }while(checkState == false);
 
-    if (checkState)  //if an error is found...
-    {
-      MenuSudoku.mainMenu(scanner);  //...the code resets (WORK ON THIS)...
-    }
 
     return value; //...otherwise the program continues as normal
   }
@@ -33,22 +33,22 @@ public class GeneralisedExceptionHandling
   {
     boolean checkState = false;
 
+   do
+   {
     try
     {
-        if (value < 0 || value >= 9)
+      if (value < 0 || value > 9)
+      {
         throw new outOfBounds("please enter two indexes to replace with a number between '1' and '9' inclusive.");
+      }
+      checkState = true;
     }
     catch(outOfBounds e) //this catches any numbers outside of 1 and 9
     {
-        System.out.println("Error, " + e);
-        checkState = true;
+      System.out.println("Error, " + e);
     }
+   }while(checkState == false);
 
-    if (checkState)  //if an error is found...
-    {
-        MenuSudoku.mainMenu(scanner);  //...the code resets (WORK ON THIS)...
-    }
-    
     return value;  //...otherwise the program continues as normal
   }
   
