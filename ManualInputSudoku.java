@@ -28,7 +28,7 @@ public class ManualInputSudoku {
                 System.out.println("Row: "); 
                 rowNum = GeneralisedExceptionHandling.inputMismatchExceptionCheck(scanner);
                 GeneralisedExceptionHandling.outOfBoundsCheck(scanner, rowNum);
-                scanner.nextLine();
+
 
 
             //once the inputs pass the exception handling, it is time to swap out the '0's with the numbers...
@@ -41,7 +41,6 @@ public class ManualInputSudoku {
             sudokuGrid[rowNum][columnNum] = newNum; 
 
             System.out.println("Thank you. The switch has been made.\n");
-            scanner.nextLine(); 
              
 
             System.out.println("Please see the current board:\n");
