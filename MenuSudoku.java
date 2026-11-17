@@ -16,13 +16,10 @@ public class MenuSudoku
             {
                 System.out.println("Please select the options, from 1 to 4.");
                 option = GeneralisedExceptionHandling.inputMismatchExceptionCheck(scanner);
-
-                scanner.nextLine();
             }
             while(!((option == 1) || (option == 2) || (option == 3) || (option == 4)));
 
             System.out.println("Thank you, " + forename + ". You have selected option number " + option + ".\n");
-            scanner.nextLine();
             
             switch(option)
             {
