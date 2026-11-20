@@ -1,5 +1,6 @@
 //put all of the sudoku solving bits into a package
 //sudoku board or grid- formalise later with better variable names
+//ADD AN UPDATE IF PLAYER WISHES TO SWAP VALUES
 public class SudokuSolver
 {
     private int[][] sudokuBoard;
