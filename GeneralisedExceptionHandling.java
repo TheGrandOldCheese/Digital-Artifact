@@ -29,12 +29,8 @@ public class GeneralisedExceptionHandling
 
 //-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-  public static int outOfBoundsCheck(Scanner scanner, int value)
+  public static int outOfBoundsCheck(int value, Scanner scanner)
   {
-    boolean checkState = false;
-
-   do
-   {
     try
     {
       if (value < 0 || value > 9)
@@ -46,9 +42,8 @@ public class GeneralisedExceptionHandling
     catch(outOfBounds e) //this catches any numbers outside of 1 and 9
     {
       System.out.println("Error, " + e);
+      GeneralisedExceptionHandling.inputMismatchExceptionCheck(scanner);
     }
-   }while(checkState == false);
-
     return value;  //...otherwise the program continues as normal
   }
   
