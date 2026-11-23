@@ -1,8 +1,6 @@
-import java.util.Scanner;
-
 public class ManualInputSudoku {
     
-    public static void inputSudoku(Scanner scanner)  //won't be able to take inputs without 'scanner' parameter
+    public static void inputSudoku()  //won't be able to take inputs without 'scanner' parameter
     {
         System.out.println("The sudoku comes in this format...\n");  
         
@@ -22,12 +20,12 @@ public class ManualInputSudoku {
         while(!(proceedOptionOne.equals("no"))) 
         {
                 System.out.println("Column: ");
-                columnNum = GeneralisedExceptionHandling.inputMismatchExceptionCheck(scanner);
-                GeneralisedExceptionHandling.outOfBoundsCheck(scanner, columnNum);
+                columnNum = GeneralisedExceptionHandling.inputMismatchExceptionCheck();
+                GeneralisedExceptionHandling.outOfBoundsCheck(columnNum);
                 
                 System.out.println("Row: "); 
-                rowNum = GeneralisedExceptionHandling.inputMismatchExceptionCheck(scanner);
-                GeneralisedExceptionHandling.outOfBoundsCheck(scanner, rowNum);
+                rowNum = GeneralisedExceptionHandling.inputMismatchExceptionCheck();
+                GeneralisedExceptionHandling.outOfBoundsCheck(rowNum);
 
 
 
@@ -35,8 +33,8 @@ public class ManualInputSudoku {
             System.out.println("\nWhat number would you like to replace " + sudokuGrid[columnNum][rowNum] + " with?");
             int newNum = 0;
 
-            newNum = GeneralisedExceptionHandling.inputMismatchExceptionCheck(scanner);
-            GeneralisedExceptionHandling.outOfBoundsCheck(scanner, newNum);
+            newNum = GeneralisedExceptionHandling.inputMismatchExceptionCheck();
+            GeneralisedExceptionHandling.outOfBoundsCheck(newNum);
 
             sudokuGrid[rowNum][columnNum] = newNum; 
 
@@ -47,16 +45,16 @@ public class ManualInputSudoku {
             PrintReadableSudoku.print2DArray(sudokuGrid); 
 
             System.out.println("\nDo you want to continue with option one?");
-            proceedOptionOne = scanner.next(); //gap should be fixed
+            proceedOptionOne = DigitalArtefact1.SCANNER.next(); //gap should be fixed
             proceedOptionOne = proceedOptionOne.toLowerCase();
         }
         
-        scanner.nextLine();  //ensures that the code does not immediately close after finishing this option
+        DigitalArtefact1.SCANNER.nextLine();  //ensures that the code does not immediately close after finishing this option
         
 
         System.out.println("\nWhat would you like to call this sudoku?"); //
 
-        String sudokuName = scanner.nextLine();
+        String sudokuName = DigitalArtefact1.SCANNER.nextLine();
         SudokuFileReadandWrite.writeSudokuIntoFile(sudokuGrid, sudokuName);
     }
 }
