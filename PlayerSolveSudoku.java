@@ -1,12 +1,10 @@
-import java.util.Scanner;
-
 public class PlayerSolveSudoku 
 {
-    public static void playerSolveSudoku(Scanner scanner)  //player solve
+    public static void playerSolveSudoku()  //player solve
     {
         System.out.println("This option can only be accessed if if you have written a file using the first option.");
         System.out.println("If you do have a saved, uncompleted file, enter its name. For example, 'sudoku.txt'. Else, enter 'menu'.");
-        String fileName = scanner.nextLine();
+        String fileName = DigitalArtefact1.SCANNER.nextLine();
         fileName = fileName.toLowerCase();
         
         int[][] tempBoard = new int[9][9];
@@ -15,7 +13,7 @@ public class PlayerSolveSudoku
         if(fileName.contains("menu"))
             {
                 System.out.println("Returning to the main menu...");
-                MenuSudoku.mainMenu(scanner); 
+                MenuSudoku.mainMenu(); 
             }
         
         SudokuFileReadandWrite.fileIntoSudokuGrid(fileName, tempBoard);
@@ -32,17 +30,17 @@ public class PlayerSolveSudoku
             PrintReadableSudoku.print2DArray(tempBoard);
 
             System.out.println("Please enter row number: ");
-            int rowNumSolveTime = GeneralisedExceptionHandling.inputMismatchExceptionCheck(scanner);
-            GeneralisedExceptionHandling.outOfBoundsCheck(rowNumSolveTime, scanner);
+            int rowNumSolveTime = GeneralisedExceptionHandling.inputMismatchExceptionCheck();
+            GeneralisedExceptionHandling.outOfBoundsCheck(rowNumSolveTime);
 
             System.out.println("Please enter column number: ");
-            int columnNumSolveTime = GeneralisedExceptionHandling.inputMismatchExceptionCheck(scanner);
-            GeneralisedExceptionHandling.outOfBoundsCheck(columnNumSolveTime, scanner);
+            int columnNumSolveTime = GeneralisedExceptionHandling.inputMismatchExceptionCheck();
+            GeneralisedExceptionHandling.outOfBoundsCheck(columnNumSolveTime);
 
             //System.out.println("\nWhat number would you like to replace " + sudokuGame.sudokuBoard[columnNumSolveTime][rowNumSolveTime] + " with?");
             System.out.println("\nWhat number would you like to replace it with?");
-            int newNumSolveTime = GeneralisedExceptionHandling.inputMismatchExceptionCheck(scanner);
-            GeneralisedExceptionHandling.outOfBoundsCheck(newNumSolveTime, scanner);
+            int newNumSolveTime = GeneralisedExceptionHandling.inputMismatchExceptionCheck();
+            GeneralisedExceptionHandling.outOfBoundsCheck(newNumSolveTime);
 
             if(sudokuGame.makeMove(rowNumSolveTime, columnNumSolveTime, newNumSolveTime))
             {
