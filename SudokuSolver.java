@@ -3,40 +3,40 @@
 //ADD AN UPDATE IF PLAYER WISHES TO SWAP VALUES
 public class SudokuSolver
 {
-    private int[][] sudokuBoard;
-    private boolean[][] initialCells;
-    private int gridSize = 9;
-    private int boxSize = 3;
+    private int[][] _sudokuBoard;
+    private boolean[][] _initialCells;
+    private final int _gridSize = 9;
+    private final int _boxSize = 3;
 
     public SudokuSolver()
     {
-        sudokuBoard = new int[gridSize][gridSize];
-        initialCells = new boolean[gridSize][gridSize];
+        _sudokuBoard = new int[_gridSize][_gridSize];
+        _initialCells = new boolean[_gridSize][_gridSize];
     }
 
     public int[][] initialiseBoard(int[][] tempBoard)
     {
-        for (int r = 0; r < gridSize; r++)
+        for (int r = 0; r < _gridSize; r++)
         {
-            for (int c = 0; c < gridSize; c++)
+            for (int c = 0; c < _gridSize; c++)
             {
-                sudokuBoard[r][c] = tempBoard[r][c];
-                initialCells[r][c] = tempBoard[r][c] != 0;
+                _sudokuBoard[r][c] = tempBoard[r][c];
+                _initialCells[r][c] = tempBoard[r][c] != 0;
             }
         }
-        return sudokuBoard;
+        return _sudokuBoard;
     }
 
     public boolean makeMove(int row, int col, int number)
     {
-        if (initialCells[row][col])
+        if (_initialCells[row][col])
         {
             System.out.println("You cannot alter an initial cell.");
             return false;
         }
         if (valid(row, col, number))
         {
-            sudokuBoard[row][col] = number;
+            _sudokuBoard[row][col] = number;
             return true;
         } else
         {
@@ -52,9 +52,9 @@ public class SudokuSolver
 
     private boolean validInRow(int row, int number) //if the same number appears in the row already, returns false
     {
-        for (int c = 0; c < gridSize; c++)
+        for (int c = 0; c < _gridSize; c++)
         {
-            if(sudokuBoard[row][c] == number)
+            if(_sudokuBoard[row][c] == number)
             {
                 return false;
             }
@@ -64,9 +64,9 @@ public class SudokuSolver
 
     private boolean validInCol(int col, int number)
     {
-        for (int r = 0; r < gridSize; r++)
+        for (int r = 0; r < _gridSize; r++)
         {
-            if(sudokuBoard[r][col] == number)
+            if(_sudokuBoard[r][col] == number)
             {
                 return false;
             }
@@ -74,16 +74,17 @@ public class SudokuSolver
         return true;
     }
 
+
     private boolean validInBox(int row, int col, int number) //see how I have partitioned my sudoku grid into 3x3 boxes
     {
-        int boxRowStart = row - (row % boxSize);
-        int boxColStart = col - (col % boxSize);
+        int boxRowStart = row - (row % _boxSize);
+        int boxColStart = col - (col % _boxSize);
 
-        for (int r = 0; r < boxSize; r++)
+        for (int r = 0; r < _boxSize; r++)
         {
-            for (int c = 0; c < boxSize; c++)
+            for (int c = 0; c < _boxSize; c++)
             {
-                if(sudokuBoard[boxRowStart + r][boxColStart + c] == number)
+                if(_sudokuBoard[boxRowStart + r][boxColStart + c] == number)
                 {
                     return false;
                 }
@@ -94,23 +95,23 @@ public class SudokuSolver
 
     public boolean isSolved()
     {
-        for (int r = 0; r < gridSize; r++)
+        for (int r = 0; r < _gridSize; r++)
         {
-            for (int c = 0; c < gridSize; c++)
+            for (int c = 0; c < _gridSize; c++)
             {
-                if (sudokuBoard[r][c] == 0)
+                if (_sudokuBoard[r][c] == 0)
                 {
                     return false;
                 }
 
-                int tempNum = sudokuBoard[r][c];
-                sudokuBoard[r][c] = 0;
+                int tempNum = _sudokuBoard[r][c];
+                _sudokuBoard[r][c] = 0;
                 if (!valid(r, c, tempNum))
                 {
-                    sudokuBoard[r][c] = tempNum;
+                    _sudokuBoard[r][c] = tempNum;
                     return false;
                 }
-                sudokuBoard[r][c] = tempNum;
+                _sudokuBoard[r][c] = tempNum;
             }
         }
         return true;
