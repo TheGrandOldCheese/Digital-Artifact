@@ -1,9 +1,7 @@
-import java.util.Scanner;
-
 public class GeneralisedExceptionHandling 
 {
 
-  public static int inputMismatchExceptionCheck(Scanner scanner)
+  public static int inputMismatchExceptionCheck()
   {
     int value = 0;
     boolean checkState = false;
@@ -12,14 +10,14 @@ public class GeneralisedExceptionHandling
     {
       try 
       {
-        value = scanner.nextInt();
-        scanner.nextLine();
+        value = DigitalArtefact1.SCANNER.nextInt();
+        DigitalArtefact1.SCANNER.nextLine();
         checkState = true;
       }
       catch(Exception e)
       {
         System.out.println("Error, inputMismatchException");
-        scanner.nextLine();
+        DigitalArtefact1.SCANNER.nextLine();
       }
     }while(checkState == false);
 
@@ -29,7 +27,7 @@ public class GeneralisedExceptionHandling
 
 //-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-  public static int outOfBoundsCheck(int value, Scanner scanner)
+  public static int outOfBoundsCheck(int value)
   {
     try
     {
@@ -37,12 +35,11 @@ public class GeneralisedExceptionHandling
       {
         throw new outOfBounds("please enter two indexes to replace with a number between '1' and '9' inclusive.");
       }
-      checkState = true;
     }
     catch(outOfBounds e) //this catches any numbers outside of 1 and 9
     {
       System.out.println("Error, " + e);
-      GeneralisedExceptionHandling.inputMismatchExceptionCheck(scanner);
+      GeneralisedExceptionHandling.inputMismatchExceptionCheck();
     }
     return value;  //...otherwise the program continues as normal
   }
@@ -55,4 +52,3 @@ public class GeneralisedExceptionHandling
         }
     }
 }
-
