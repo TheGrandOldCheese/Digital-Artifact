@@ -1,8 +1,6 @@
-import java.util.Scanner;
-
 public class MenuSudoku 
 {
-    public static void mainMenu(Scanner scanner)
+    public static void mainMenu()
     {
         //this section serves to give the user options
 
@@ -15,36 +13,36 @@ public class MenuSudoku
             do
             {
                 System.out.println("Please select the options, from 1 to 4.");
-                option = GeneralisedExceptionHandling.inputMismatchExceptionCheck(scanner);
+                option = GeneralisedExceptionHandling.inputMismatchExceptionCheck();
             }
             while(!((option == 1) || (option == 2) || (option == 3) || (option == 4)));
 
-            System.out.println("Thank you, " + forename + ". You have selected option number " + option + ".\n");
+            System.out.println("Thank you. You have selected option number " + option + ".\n");
             
             switch(option)
             {
                 case 1:
-                    ManualInputSudoku.inputSudoku(scanner); 
+                    ManualInputSudoku.inputSudoku(); 
                     break;
             
-                case 2:
-                    ComputerSolveSudoku.computerSolveSudoku(scanner); 
-                    break;
+                //case 2:
+                    //ComputerSolveSudoku.computerSolveSudoku(scanner); 
+                    //break;
             
                 //case 3:
                     //viewSudoku(); 
                     //break;
 
-                //default:
-                    //playerSolveSudoku();
+                default:
+                    PlayerSolveSudoku.playerSolveSudoku();
             }
 
             System.out.println("Do you want to proceed with the programme?");
-            proceed = scanner.nextLine();
+            proceed = DigitalArtefact1.SCANNER.nextLine();
             proceed = proceed.toLowerCase();
         }
 
         System.out.println("The programme will exit now. Goodbye!");
-        scanner.close();
+        DigitalArtefact1.SCANNER.close();
     }
 }
