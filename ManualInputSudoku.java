@@ -45,8 +45,7 @@ public class ManualInputSudoku {
             PrintReadableSudoku.print2DArray(sudokuGrid); 
 
             System.out.println("\nDo you want to continue with option one?");
-            proceedOptionOne = DigitalArtefact1.SCANNER.next(); //gap should be fixed
-            proceedOptionOne = proceedOptionOne.toLowerCase();
+            proceedOptionOne = DigitalArtefact1.SCANNER.next().toLowerCase(); //gap should be fixed
         }
         
         DigitalArtefact1.SCANNER.nextLine();  //ensures that the code does not immediately close after finishing this option
