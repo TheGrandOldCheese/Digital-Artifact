@@ -16,7 +16,7 @@ public class PlayerSolveSudoku
                 MenuSudoku.mainMenu(); 
             }
         
-        SudokuFileReadandWrite.fileIntoSudokuGrid(fileName, tempBoard);
+        FileReadWriteAppend.fileIntoSudokuGrid(fileName, tempBoard);
 
         SudokuSolver sudokuGame = new SudokuSolver();
         //System.out.println(tempBoard);
@@ -52,6 +52,7 @@ public class PlayerSolveSudoku
                 }
             }
         }
+        FileReadWriteAppend.appendFileIntoSudoku(fileName, tempBoard);
     }
 }
 
