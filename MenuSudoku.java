@@ -38,8 +38,7 @@ public class MenuSudoku
             }
 
             System.out.println("Do you want to proceed with the programme?");
-            proceed = DigitalArtefact1.SCANNER.nextLine();
-            proceed = proceed.toLowerCase();
+            proceed = DigitalArtefact1.SCANNER.nextLine().toLowerCase();
         }
 
         System.out.println("The programme will exit now. Goodbye!");
