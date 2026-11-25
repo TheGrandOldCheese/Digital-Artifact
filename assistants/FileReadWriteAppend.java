@@ -4,8 +4,9 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 
-public class SudokuFileReadandWrite {
-    
+//generalise builder?
+public class FileReadWriteAppend 
+{
     public static void writeSudokuIntoFile(int[][] sudokuGrid, String sudokuName)
     {
         StringBuilder builder = new StringBuilder(); 
@@ -58,5 +59,33 @@ public class SudokuFileReadandWrite {
         }
         return tempBoard;
     }
+
+    public static void appendFileIntoSudoku(String fileName, int[][] solvedBoard)
+    {
+
+        StringBuilder builder = new StringBuilder(); 
+        for(int i = 0; i < solvedBoard.length; i++)  //row
+            {
+                for(int j = 0; j < solvedBoard.length; j++) //column
+                    {
+                        builder.append(solvedBoard[i][j]+""); //appends to the output string...
+                        if(j < solvedBoard.length - 1) //...if it isn't the last row element
+                            builder.append(",");  //separates numbers by commas (useful for reading file in option 2)
+                    }
+                    builder.append("\n"); //new line
+            }
+            try
+            {
+                BufferedWriter appender = new BufferedWriter(new FileWriter(fileName, true));
+                appender.write("\n\n---Solved Sudoku---\n\n");
+
+                appender.write(builder.toString());  //saves the string representation of the board
+                appender.close();
+                System.out.println("Your solved sudoku has been appended to " + fileName +".");
+            }
+            catch(IOException e)
+            {
+                System.out.println("Error appending to file.");
+            }
+    }
 }
-    
