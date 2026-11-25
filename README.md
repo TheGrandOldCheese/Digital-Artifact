@@ -1,6 +1,7 @@
-#**Sudoku Solver**
+# **Sudoku Solver**
 
-#**Development Order**
+## **Development Order**
+
 Each branch represents a major part of the code.
 1. main
 2. SudokuSolverBlueprint
