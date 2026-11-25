@@ -54,6 +54,6 @@ public class ManualInputSudoku {
         System.out.println("\nWhat would you like to call this sudoku?"); //
 
         String sudokuName = DigitalArtefact1.SCANNER.nextLine();
-        SudokuFileReadandWrite.writeSudokuIntoFile(sudokuGrid, sudokuName);
+        FileReadWriteAppend.writeSudokuIntoFile(sudokuGrid, sudokuName);
     }
 }
