@@ -1,1 +1,9 @@
+package viewSudoku;
 
+public class ViewSudoku 
+{
+    public static void viewSudokuChoice()
+    {
+
+    }
+}
