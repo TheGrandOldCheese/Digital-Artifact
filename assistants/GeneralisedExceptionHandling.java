@@ -1,3 +1,7 @@
+package assistants;
+
+import controller.MenuSudoku;
+
 public class GeneralisedExceptionHandling 
 {
 
@@ -10,14 +14,14 @@ public class GeneralisedExceptionHandling
     {
       try 
       {
-        value = DigitalArtefact1.SCANNER.nextInt();
-        DigitalArtefact1.SCANNER.nextLine();
+        value = MenuSudoku.SCANNER.nextInt();
+        MenuSudoku.SCANNER.nextLine();
         checkState = true;
       }
       catch(Exception e)
       {
         System.out.println("Error, inputMismatchException");
-        DigitalArtefact1.SCANNER.nextLine();
+        MenuSudoku.SCANNER.nextLine();
       }
     }while(checkState == false);
 
@@ -52,3 +56,4 @@ public class GeneralisedExceptionHandling
         }
     }
 }
+
