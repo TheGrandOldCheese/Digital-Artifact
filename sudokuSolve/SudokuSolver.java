@@ -1,3 +1,7 @@
+package sudokuSolve;
+
+import controller.MenuSudoku;
+
 //put all of the sudoku solving bits into a package
 //sudoku board or grid- formalise later with better variable names
 
@@ -102,7 +106,7 @@ public class SudokuSolver
 
         while (true)
         {
-            abandonMoveOrChangeToZero = DigitalArtefact1.SCANNER.nextLine().toLowerCase();
+            abandonMoveOrChangeToZero = MenuSudoku.SCANNER.nextLine().toLowerCase();
 
             if(abandonMoveOrChangeToZero.contains("abandon"))
             {
@@ -113,7 +117,7 @@ public class SudokuSolver
             {
                 if(initialCells[rowOfNumToSwap][colOfNumToSwap])
                 {
-                    System.out.println("You cannot alter an initial cell.");
+                    System.out.println("The original coorindate is an initial number. You cannot alter an initial cell.");
                     break;
                 }
                 else
