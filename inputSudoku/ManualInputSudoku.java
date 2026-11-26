@@ -1,4 +1,9 @@
-public class ManualInputSudoku {
+package inputSudoku;
+import assistants.*;
+import controller.MenuSudoku;
+
+public class ManualInputSudoku 
+{
     
     public static void inputSudoku()  //won't be able to take inputs without 'scanner' parameter
     {
@@ -13,11 +18,11 @@ public class ManualInputSudoku {
         //TEST THIS METHOD USING A NON-UNIQUE GRID
         int columnNum = 0;
         int rowNum = 0; 
-        String proceedOptionOne = "";
+        String proceedInputSudoku = "";
 
         System.out.println("Please enter a row and column number to replace with a number between '1' and '9' inclusive.");
         //try catch function
-        while(!(proceedOptionOne.equals("no"))) 
+        while(!(proceedInputSudoku.equals("no"))) 
         {
                 System.out.println("Column: ");
                 columnNum = GeneralisedExceptionHandling.inputMismatchExceptionCheck();
@@ -45,15 +50,15 @@ public class ManualInputSudoku {
             PrintReadableSudoku.print2DArray(sudokuGrid); 
 
             System.out.println("\nDo you want to continue with option one?");
-            proceedOptionOne = DigitalArtefact1.SCANNER.next().toLowerCase(); //gap should be fixed
+            proceedInputSudoku = MenuSudoku.SCANNER.next().toLowerCase(); //gap should be fixed
         }
         
-        DigitalArtefact1.SCANNER.nextLine();  //ensures that the code does not immediately close after finishing this option
+        MenuSudoku.SCANNER.nextLine();  //ensures that the code does not immediately close after finishing this option
         
 
         System.out.println("\nWhat would you like to call this sudoku?"); //
 
-        String sudokuName = DigitalArtefact1.SCANNER.nextLine();
+        String sudokuName = MenuSudoku.SCANNER.nextLine();
         FileReadWriteAppend.writeSudokuIntoFile(sudokuGrid, sudokuName);
     }
 }
