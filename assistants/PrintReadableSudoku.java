@@ -1,3 +1,5 @@
+package assistants;
+
 public class PrintReadableSudoku
 {
     public static void print2DArray(int[][] grid)  //prints the sudoku in a readable format
