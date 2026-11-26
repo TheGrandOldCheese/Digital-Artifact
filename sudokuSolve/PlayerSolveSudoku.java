@@ -1,10 +1,14 @@
+package sudokuSolve;
+import assistants.*;
+import controller.MenuSudoku;
+
 public class PlayerSolveSudoku 
 {
     public static void playerSolveSudoku()  //player solve
     {
         System.out.println("This option can only be accessed if if you have written a file using the first option.");
         System.out.println("If you do have a saved, uncompleted file, enter its name. For example, 'sudoku.txt'. Else, enter 'menu'.");
-        String fileName = DigitalArtefact1.SCANNER.nextLine();
+        String fileName = MenuSudoku.SCANNER.nextLine();
         fileName = fileName.toLowerCase();
         
         int[][] tempBoard = new int[9][9];
@@ -19,7 +23,7 @@ public class PlayerSolveSudoku
         FileReadWriteAppend.fileIntoSudokuGrid(fileName, tempBoard);
 
         SudokuSolver sudokuGame = new SudokuSolver();
-        //System.out.println(tempBoard);
+
         tempBoard = sudokuGame.initialiseBoard(tempBoard);
 
         boolean complete = false;
@@ -37,7 +41,6 @@ public class PlayerSolveSudoku
             int columnNumSolveTime = GeneralisedExceptionHandling.inputMismatchExceptionCheck();
             GeneralisedExceptionHandling.outOfBoundsCheck(columnNumSolveTime);
 
-            //System.out.println("\nWhat number would you like to replace " + sudokuGame.sudokuBoard[columnNumSolveTime][rowNumSolveTime] + " with?");
             System.out.println("\nWhat number would you like to replace it with?");
             int newNumSolveTime = GeneralisedExceptionHandling.inputMismatchExceptionCheck();
             GeneralisedExceptionHandling.outOfBoundsCheck(newNumSolveTime);
@@ -46,7 +49,6 @@ public class PlayerSolveSudoku
             {
                 if (sudokuGame.isSolved())
                 {
-                    //print sudoku out
                     System.out.println("\nCongratulations! You solved the sudoku!");
                     complete = true;
                 }
