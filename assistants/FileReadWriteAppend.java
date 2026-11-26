@@ -1,3 +1,6 @@
+package assistants;
+
+import controller.MenuSudoku;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.FileReader;
