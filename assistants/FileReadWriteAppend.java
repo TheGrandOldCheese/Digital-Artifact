@@ -27,24 +27,29 @@ public class FileReadWriteAppend
         
     public static int[][] fileIntoSudokuGrid(String fileName, int[][] tempBoard, int rowStart, int rowEnd)
     {
-        try(BufferedReader reader = new BufferedReader(new FileReader(fileName)))
+       try(BufferedReader reader = new BufferedReader(new FileReader(fileName)))
         {
             String line = "";
-            for (int i = 0; i < rowStart - 1; i++)
-            {
-                reader.readLine();
-            }
+            int row = 0;
+            int rowCount = 1;
 
-            while((line = reader.readLine()) != null && rowStart < rowEnd)
+            while((line = reader.readLine()) != null && rowStart < rowEnd + 1)
             {
-                String[] cols = line.split(","); //puts file into a long, single list
-                int column = 0;
-                for(String c: cols)
+                //if the user wanted the unsolved sudoku, 'rowStart == 0'
+                //otherwise, rowCount will increment until it reaches the start of the solved sudoku
+                if ((rowStart == 0) || (rowCount > rowStart))
                 {
-                    tempBoard[rowStart][column] = Integer.parseInt(c); //converts String to primitive int
-                    column++;
+                    String[] cols = line.split(","); //puts file into a long, single list
+                    int column = 0;
+                    for(String c: cols)
+                    {
+                        tempBoard[row][column] = Integer.parseInt(c); //converts String to primitive int
+                        column++;
+                    }
+                    rowStart++;
+                    row++;
                 }
-                rowStart++;
+                rowCount++;
             }
             reader.close(); 
         }
