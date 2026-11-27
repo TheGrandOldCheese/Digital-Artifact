@@ -1,96 +1,62 @@
-package assistants;
+package viewSudoku;
 
+import assistants.FileReadWriteAppend;
+import assistants.PrintReadableSudoku;
 import controller.MenuSudoku;
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
 
-//generalise builder?
-public class FileReadWriteAppend 
+//error with solved still- 0s at end!
+public class ViewSudoku 
 {
-    public static void writeSudokuIntoFile(int[][] sudokuGrid, String sudokuName)
+    public static void viewSudokuChoice()
     {
-        try
-        {
-            BufferedWriter writer = new BufferedWriter(new FileWriter(sudokuName + ".txt"));
-            writer.write(stringBuild(sudokuGrid).toString());  //saves the string representation of the board
-            writer.close();
-            System.out.println("\nThe file " + sudokuName + ".txt has been saved. Happy puzzling!\nReturning to the main menu...");
-        }
-        catch(IOException e)
-        {
-            System.out.println("Error writing file.");
-        }
-    }
+        int[][] sudokuGridToView = new int[9][9]; 
         
-    public static int[][] fileIntoSudokuGrid(String fileName, int[][] tempBoard, int rowStart, int rowEnd)
-    {
-       try(BufferedReader reader = new BufferedReader(new FileReader(fileName)))
-        {
-            String line = "";
-            int row = 0;
-            int rowCount = 1;
+        String viewSolvedOrUnsolved = "";
+        String fileToBeViewedAsASudoku = "";
 
-            while((line = reader.readLine()) != null && rowStart < rowEnd + 1)
+        while(!(viewSolvedOrUnsolved.equals("menu")||(fileToBeViewedAsASudoku.equals("menu"))))
+        {
+            System.out.println("\nWhat file would you like to view? To exit, enter 'menu' at any time.");
+            fileToBeViewedAsASudoku = MenuSudoku.SCANNER.nextLine();
+
+            System.out.println("\nWould you like to view the solved or unsolved sudoku?");
+            viewSolvedOrUnsolved = MenuSudoku.SCANNER.nextLine();
+
+            if(viewSolvedOrUnsolved.equals("unsolved"))
             {
-                //if the user wanted the unsolved sudoku, 'rowStart == 0'
-                //otherwise, rowCount will increment until it reaches the start of the solved sudoku
-                if ((rowStart == 0) || (rowCount > rowStart))
-                {
-                    String[] cols = line.split(","); //puts file into a long, single list
-                    int column = 0;
-                    for(String c: cols)
+                sudokuGridToView = FileReadWriteAppend.fileIntoSudokuGrid(fileToBeViewedAsASudoku, sudokuGridToView, 0, 8);
+                System.out.println("\nYour unsolved sudoku:");
+                PrintReadableSudoku.print2DArray(sudokuGridToView);
+            }
+
+            else if(viewSolvedOrUnsolved.equals("solved"))
+            {
+                sudokuGridToView = FileReadWriteAppend.fileIntoSudokuGrid(fileToBeViewedAsASudoku, sudokuGridToView, 11, 18);
+                boolean sudokuNotEmpty = false; //is there a solved sudoku?
+
+                for (int i = 0; i < sudokuGridToView.length; i++) //rows
+                {  
+                    for (int j = 0; j < sudokuGridToView[i].length; j++) //columns
                     {
-                        tempBoard[row][column] = Integer.parseInt(c); //converts String to primitive int
-                        column++;
+                        if (sudokuGridToView[i][j] != 0)
+                        {
+                            sudokuNotEmpty = true;
+                            break;
+                        }
                     }
-                    rowStart++;
-                    row++;
                 }
-                rowCount++;
+
+                if(sudokuNotEmpty)
+                {
+                    System.out.println("\nYour solved sudoku:");
+                    PrintReadableSudoku.print2DArray(sudokuGridToView);
+                }
+                else
+                {
+                    System.out.println("There is not a solved sudoku in this file.");
+                }
             }
-            reader.close(); 
-        }
-        catch (IOException e)
-        {
-            System.out.println("Error reading file.");
-            MenuSudoku.mainMenu();
-        }
-        return tempBoard;
-    }
 
-    public static void appendFileIntoSudoku(String fileName, int[][] solvedBoard)
-    {
-        try
-        {
-            BufferedWriter appender = new BufferedWriter(new FileWriter(fileName, true));
-            appender.write("\n---Solved Sudoku---\n");
-
-            appender.write(stringBuild(solvedBoard).toString());  //saves the string representation of the board
-            appender.close();
-            System.out.println("Your solved sudoku has been appended to " + fileName +".");
         }
-        catch(IOException e)
-        {
-            System.out.println("Error appending to file.");
-        }
-    }
-
-    private static StringBuilder stringBuild(int[][] sudokuGrid)
-    {
-        StringBuilder builder = new StringBuilder(); 
-        for(int i = 0; i < sudokuGrid.length; i++)  //row
-            {
-                for(int j = 0; j < sudokuGrid.length; j++) //column
-                    {
-                        builder.append(sudokuGrid[i][j]+""); //appends to the output string...
-                        if(j < sudokuGrid.length - 1) //...if it isn't the last row element
-                            builder.append(",");  //separates numbers by commas (useful for reading file)
-                    }
-                    builder.append("\n"); //new line
-            }
-        return builder;
     }
 }
