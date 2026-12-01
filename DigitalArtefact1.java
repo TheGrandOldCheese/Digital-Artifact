@@ -9,7 +9,7 @@ public class DigitalArtefact1
     public static void main(String[] args)
     {
         //Testing- move back
-        ValidatorTest.inputShouldBeValid();
+        ValidatorTest.inputTest();
 
         MenuSudoku.mainMenu();
     }
