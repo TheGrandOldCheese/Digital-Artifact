@@ -44,19 +44,17 @@ public class ValidatorTest
         boolean resultForValidInBox = sudokuGameTest.validInBox(1, 2, 2);
         check("validInBox returns true", resultForValidInBox);
 
-
+        //see instructions in SudokuSolver.java
         System.out.println("inputShouldBeInvalid");
-        //For testing purposes, abandonMoveOrChangeToZero is global
-        //SudokuSolver.ABANDONMOVEORCHANGETOZERO = "abandon";
-
         boolean resultInvalidForValidInRow = sudokuGameTest.validInRow(3, 8);
-        //SudokuSolver.ABANDONMOVEORCHANGETOZERO = "abandon";
         check("validInRow returns false", !resultInvalidForValidInRow);
 
         boolean resultInvalidForValidInCol = sudokuGameTest.validInCol(8, 5);
-        //SudokuSolver.ABANDONMOVEORCHANGETOZERO = "abandon";
         check("validInCol returns false", !resultInvalidForValidInCol);
 
         boolean resultInvalidForValidInBox = sudokuGameTest.validInBox(1, 2, 5);
         check("validInBox returns false", !resultInvalidForValidInBox);
+
+        System.out.println("Passed: " + passed + " Failed: " + failed);
     }
+}
