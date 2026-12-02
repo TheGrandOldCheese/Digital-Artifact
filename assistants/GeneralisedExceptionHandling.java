@@ -1,6 +1,7 @@
 package assistants;
 
 import controller.MenuSudoku;
+import testing.*;
 
 public class GeneralisedExceptionHandling 
 {
@@ -17,6 +18,7 @@ public class GeneralisedExceptionHandling
         value = MenuSudoku.SCANNER.nextInt();
         MenuSudoku.SCANNER.nextLine();
         checkState = true;
+    
       }
       catch(Exception e)
       {
@@ -43,8 +45,11 @@ public class GeneralisedExceptionHandling
     catch(outOfBounds e) //this catches any numbers outside of 1 and 9
     {
       System.out.println("Error, " + e);
+      OutOfBoundsTest.TESTRESULT = false;
+      //comment the below if doing testing
       GeneralisedExceptionHandling.inputMismatchExceptionCheck();
     }
+    OutOfBoundsTest.TESTRESULT = true;
     return value;  //...otherwise the program continues as normal
   }
   
@@ -56,4 +61,5 @@ public class GeneralisedExceptionHandling
         }
     }
 }
+
 
