@@ -13,17 +13,18 @@ public class OutOfBoundsTest
         if (result == true)
         {
             System.out.println("  PASSED: " + description);
-            //passed++;
+            passed++;
         }
         else
         {
             System.out.println("  FAILED: " + description);
-            //failed++;
+            failed++;
         }
     }
 
     public static void outOfBoundsTest()
-    {
+    {   
+        //see instructions in GeneralisedExceptionHandling
         System.out.println("shouldBeAccepted");
 
         GeneralisedExceptionHandling.outOfBoundsCheck(1);
@@ -35,5 +36,7 @@ public class OutOfBoundsTest
         System.out.println("shouldBeRejected");
         GeneralisedExceptionHandling.outOfBoundsCheck(10);
         check("Error message, 10 is out of bounds" , TESTRESULT);
+
+        System.out.println("Passed: " + passed + ", Failed: " + failed);
     }
 }
