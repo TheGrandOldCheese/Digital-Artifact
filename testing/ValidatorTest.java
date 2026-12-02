@@ -55,6 +55,6 @@ public class ValidatorTest
         boolean resultInvalidForValidInBox = sudokuGameTest.validInBox(1, 2, 5);
         check("validInBox returns false", !resultInvalidForValidInBox);
 
-        System.out.println("Passed: " + passed + " Failed: " + failed);
+        System.out.println("Passed: " + passed + ", Failed: " + failed);
     }
 }
