@@ -26,8 +26,6 @@ public class GeneralisedExceptionHandling
         MenuSudoku.SCANNER.nextLine();
       }
     }while(checkState == false);
-
-
     return value; //...otherwise the program continues as normal
   }
 
@@ -35,21 +33,21 @@ public class GeneralisedExceptionHandling
 
   public static int outOfBoundsCheck(int value)
   {
-    try
+    while(value < 0 || value > 9)
     {
-      if (value < 0 || value > 9)
+      try
       {
-        throw new outOfBounds("please enter two indexes to replace with a number between '1' and '9' inclusive.");
+            throw new outOfBounds("please enter two indexes to replace with a number between '1' and '9' inclusive.");
       }
+      catch(outOfBounds e) //this catches any numbers outside of 1 and 9
+      {
+        System.out.println("Error, " + e);
+        MasterTester.TESTRESULT = false;
+        //comment the below if doing testing
+        value = GeneralisedExceptionHandling.inputMismatchExceptionCheck();
+      }
+      MasterTester.TESTRESULT = true;
     }
-    catch(outOfBounds e) //this catches any numbers outside of 1 and 9
-    {
-      System.out.println("Error, " + e);
-      OutOfBoundsTest.TESTRESULT = false;
-      //comment the below if doing testing
-      GeneralisedExceptionHandling.inputMismatchExceptionCheck();
-    }
-    OutOfBoundsTest.TESTRESULT = true;
     return value;  //...otherwise the program continues as normal
   }
   
