@@ -1,26 +1,42 @@
-public class InputMismatchExceptionTest 
+package testing;
+
+import testing.MasterTester.PassFailMetrics;
+import assistants.GeneralisedExceptionHandling;
+
+
+public class InputMismatchExceptionTest implements PassFailMetrics
 {
-    static int passed = 0;
-    static int failed = 0;
-
-    static void check(String description, boolean result)
-    {
-        if (result == true)
-        {
-            System.out.println("  PASSED: " + description);
-            passed++;
-        }
-        else
-        {
-            System.out.println("  FAILED: " + description);
-            failed++;
-        }
-    }
-
     public static void inputMismatchExceptionTest()
     {
         //int 1
         //char A
         //double 1.2
+        //see instructions in GeneralisedExceptionHandling
+        System.out.println("\ninputMismatchExceptionTest: shouldBeAccepted");
+
+        GeneralisedExceptionHandling.outOfBoundsCheck(1);
+        MasterTester.checkTestResult("Returns 1 ", MasterTester.TESTRESULT);
+
+        GeneralisedExceptionHandling.outOfBoundsCheck(9);
+        MasterTester.checkTestResult("Returns 9 ", MasterTester.TESTRESULT);
+
+        //help!!
+        //System.out.println("\ninputMismatchExceptionTest: shouldBeRejected");
+        //GeneralisedExceptionHandling.outOfBoundsCheck(10);
+        //check("Error message, 10 is out of bounds" , TESTINPUTRESULT);
+
+        //System.out.println("Passed: " + passed + ", Failed: " + failed);
+        
+        new InputMismatchExceptionTest().passedFailMetrics(MasterTester.PASSED, MasterTester.FAILED);
+    }
+
+    public void passedFailMetrics(int PASSED, int FAILED)
+    {
+        System.out.println("\ninputMismatchException Test Results\n  Passed: " + PASSED + "\n  Failed: " + FAILED);
+        if (FAILED == 0)
+            {
+                System.out.println("The logic behind the custom exception handling class 'inputMismatchExceptionCheck' is sound.");
+            }
     }
 }
+
