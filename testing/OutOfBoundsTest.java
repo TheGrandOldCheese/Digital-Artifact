@@ -1,42 +1,34 @@
 package testing;
 
+import testing.MasterTester.PassFailMetrics;
 import assistants.GeneralisedExceptionHandling;
 
-public class OutOfBoundsTest
+public class OutOfBoundsTest implements PassFailMetrics
 {
-    static int passed = 0;
-    static int failed = 0;
-    public static boolean TESTRESULT = true;
-
-    static void check(String description, boolean result)
-    {
-        if (result == true)
-        {
-            System.out.println("  PASSED: " + description);
-            passed++;
-        }
-        else
-        {
-            System.out.println("  FAILED: " + description);
-            failed++;
-        }
-    }
-
     public static void outOfBoundsTest()
     {   
         //see instructions in GeneralisedExceptionHandling
-        System.out.println("shouldBeAccepted");
+        System.out.println("\noutOfBoundsTest: shouldBeAccepted");
 
         GeneralisedExceptionHandling.outOfBoundsCheck(1);
-        check("Returns 1 ", TESTRESULT);
+        MasterTester.checkTestResult("Returns 1 ", MasterTester.TESTRESULT);
 
         GeneralisedExceptionHandling.outOfBoundsCheck(9);
-        check("Returns 9 ", TESTRESULT);
+        MasterTester.checkTestResult("Returns 9 ", MasterTester.TESTRESULT);
 
-        System.out.println("shouldBeRejected");
+        System.out.println("\noutOfBoundsTest: shouldBeRejected");
         GeneralisedExceptionHandling.outOfBoundsCheck(10);
-        check("Error message, 10 is out of bounds" , TESTRESULT);
+        MasterTester.checkTestResult("Error message, 10 is out of bounds" , MasterTester.TESTRESULT);
 
-        System.out.println("Passed: " + passed + ", Failed: " + failed);
+        new OutOfBoundsTest().passedFailMetrics(MasterTester.PASSED, MasterTester.FAILED);
+    }
+
+    public void passedFailMetrics(int PASSED, int FAILED)
+    {
+        System.out.println("\nOut of Bounds Test Results\n  Passed: " + PASSED + "\n  Failed: " + FAILED);
+        if (FAILED == 0)
+            {
+                System.out.println("The logic behind the custom exception handling class 'outOfBoundsCheck' is sound.");
+            }
     }
 }
