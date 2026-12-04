@@ -9,7 +9,6 @@ import java.util.Scanner;
 
 public class MenuSudoku 
 {
-
     public static final Scanner SCANNER = new Scanner(System.in);
 
     public static void mainMenu()
@@ -23,21 +22,21 @@ public class MenuSudoku
         System.out.println("Welcome to the programme, " + forename + ".\nNow, let's begin...");
 
         System.out.println("In this programme, you have four choices:\nOption 1: Input a sudoku\nOption 2: Solve the sudoku yourself\nOption 3: View your sudokus");
-        int option = 0;
-        String proceed = "yes";
-        
-        while(proceed.equals("yes"))
+        String proceedWithProgram = "yes";
+        int chooseMenuOptions;
+
+        while(proceedWithProgram.equals("yes"))
         {
             do
             {
                 System.out.println("Please select the options, from 1 to 3.");
-                option = GeneralisedExceptionHandling.inputMismatchExceptionCheck();
+                chooseMenuOptions = GeneralisedExceptionHandling.inputMismatchExceptionCheck();
             }
-            while(!((option == 1) || (option == 2) || (option == 3) || (option == 4)));
+            while(!((chooseMenuOptions == 1) || (chooseMenuOptions == 2) || (chooseMenuOptions == 3)));
 
-            System.out.println("Thank you. You have selected option number " + option + ".\n");
+            System.out.println("Thank you. You have selected option number " + chooseMenuOptions + ".\n");
             
-            switch(option)
+            switch(chooseMenuOptions)
             {
                 case 1:
                     ManualInputSudoku.inputSudoku(); 
@@ -53,7 +52,7 @@ public class MenuSudoku
             }
 
             System.out.println("Do you want to proceed with the programme?");
-            proceed = SCANNER.nextLine().toLowerCase();
+            proceedWithProgram = SCANNER.nextLine().toLowerCase();
         }
 
         System.out.println("The programme will exit now. Goodbye!");
