@@ -11,7 +11,7 @@ public class PlayerSolveSudoku
         String fileName = MenuSudoku.SCANNER.nextLine();
         fileName = fileName.toLowerCase();
         
-        int[][] tempBoard = new int[9][9];
+        int[][] tempGrid= new int[9][9]; //initialises empty 9x9 sudoku grid as a 2D array
 
 
         if(fileName.contains("menu"))
@@ -20,41 +20,38 @@ public class PlayerSolveSudoku
                 MenuSudoku.mainMenu(); 
             }
         
-        FileReadWriteAppend.fileIntoSudokuGrid(fileName, tempBoard);
+        FileReadWriteAppend.fileIntoSudokuGrid(fileName, tempGrid, 0, 8); //reads unsolved sudoku
 
         SudokuSolver sudokuGame = new SudokuSolver();
+        tempGrid = sudokuGame.initialiseBoard(tempGrid); //sets up grid as well as a clone of this initial grid
 
-        tempBoard = sudokuGame.initialiseBoard(tempBoard);
+        boolean gameComplete = false;
 
-        boolean complete = false;
-
-        while(!complete)
+        while(!gameComplete)
         {
-            //how can I refer to sudokBoard here??
-            PrintReadableSudoku.print2DArray(tempBoard);
+            PrintReadableSudoku.print2DArray(tempGrid);
 
             System.out.println("Please enter row number: ");
             int rowNumSolveTime = GeneralisedExceptionHandling.inputMismatchExceptionCheck();
-            GeneralisedExceptionHandling.outOfBoundsCheck(rowNumSolveTime);
+            rowNumSolveTime = GeneralisedExceptionHandling.outOfBoundsCheck(rowNumSolveTime-1);
 
             System.out.println("Please enter column number: ");
             int columnNumSolveTime = GeneralisedExceptionHandling.inputMismatchExceptionCheck();
-            GeneralisedExceptionHandling.outOfBoundsCheck(columnNumSolveTime);
+            columnNumSolveTime = GeneralisedExceptionHandling.outOfBoundsCheck(columnNumSolveTime-1);
 
             System.out.println("\nWhat number would you like to replace it with?");
             int newNumSolveTime = GeneralisedExceptionHandling.inputMismatchExceptionCheck();
-            GeneralisedExceptionHandling.outOfBoundsCheck(newNumSolveTime);
+            newNumSolveTime = GeneralisedExceptionHandling.outOfBoundsCheck(newNumSolveTime);
 
-            if(sudokuGame.makeMove(rowNumSolveTime, columnNumSolveTime, newNumSolveTime))
+            if(sudokuGame.makeMove(rowNumSolveTime, columnNumSolveTime, newNumSolveTime)) //if the move is valid...
             {
-                if (sudokuGame.isSolved())
+                if (sudokuGame.isSolved()) //...check if the sudoku is solved
                 {
                     System.out.println("\nCongratulations! You solved the sudoku!");
-                    complete = true;
+                    gameComplete = true;
                 }
             }
         }
-        FileReadWriteAppend.appendFileIntoSudoku(fileName, tempBoard);
+        FileReadWriteAppend.appendFileIntoSudoku(fileName, tempGrid);
     }
 }
-
