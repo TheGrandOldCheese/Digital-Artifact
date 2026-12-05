@@ -8,9 +8,7 @@ public class InputMismatchExceptionTest implements PassFailMetrics
 {
     public static void inputMismatchExceptionTest()
     {
-        //int 1
-        //char A
-        //double 1.2
+
         //see instructions in GeneralisedExceptionHandling
         System.out.println("\ninputMismatchExceptionTest: shouldBeAccepted");
 
@@ -24,13 +22,11 @@ public class InputMismatchExceptionTest implements PassFailMetrics
         //System.out.println("\ninputMismatchExceptionTest: shouldBeRejected");
         //GeneralisedExceptionHandling.outOfBoundsCheck(10);
         //check("Error message, 10 is out of bounds" , TESTINPUTRESULT);
-
-        //System.out.println("Passed: " + passed + ", Failed: " + failed);
         
-        new InputMismatchExceptionTest().passedFailMetrics(MasterTester.PASSED, MasterTester.FAILED);
+        new InputMismatchExceptionTest().passFailMetrics(MasterTester.PASSED, MasterTester.FAILED);
     }
 
-    public void passedFailMetrics(int PASSED, int FAILED)
+    public void passFailMetrics(int PASSED, int FAILED)
     {
         System.out.println("\ninputMismatchException Test Results\n  Passed: " + PASSED + "\n  Failed: " + FAILED);
         if (FAILED == 0)
@@ -39,4 +35,3 @@ public class InputMismatchExceptionTest implements PassFailMetrics
             }
     }
 }
-
