@@ -21,16 +21,16 @@ public class ViewSudoku
 
             if(viewSolvedOrUnsolved.equals("unsolved"))
             {
-                sudokuGridToView = FileReadWriteAppend.fileIntoSudokuGrid(fileToBeViewedAsASudoku, sudokuGridToView, 0, 8);
+                sudokuGridToView = FileReadWriteAppend.fileIntoSudokuGrid(fileToBeViewedAsASudoku, sudokuGridToView, 0, 8); //last two integers are the range of the unsolved sudoku in the text file
                 System.out.println("\nYour unsolved sudoku:");
                 PrintReadableSudoku.print2DArray(sudokuGridToView);
             }
 
             else if(viewSolvedOrUnsolved.equals("solved"))
             {
-                sudokuGridToView = FileReadWriteAppend.fileIntoSudokuGrid(fileToBeViewedAsASudoku, sudokuGridToView, 11, 18);
+                sudokuGridToView = FileReadWriteAppend.fileIntoSudokuGrid(fileToBeViewedAsASudoku, sudokuGridToView, 11, 18); //last two integers are the range of the solved sudoku in the text file
 
-                if(isSudokuEmpty(sudokuGridToView))
+                if(isSudokuEmpty(sudokuGridToView)) //is there a solved sudoku in the file?
                 {
                     System.out.println("\nYour solved sudoku:");
                     PrintReadableSudoku.print2DArray(sudokuGridToView);
@@ -48,18 +48,17 @@ public class ViewSudoku
 
     private static boolean isSudokuEmpty(int[][] sudokuGridToView)
     {
-
         for (int i = 0; i < sudokuGridToView.length; i++) //rows
             {  
                 for (int j = 0; j < sudokuGridToView[i].length; j++) //columns
                     {
-                        if (sudokuGridToView[i][j] != 0)
+                        if (sudokuGridToView[i][j] != 0) 
                             {
                                 return true;
                             }   
                     }
             }
-            return false;
+            return false; //no solved sudoku in the file
     }
 }
 
