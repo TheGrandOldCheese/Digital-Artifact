@@ -1,36 +1,31 @@
 package sudokuSolve;
 
 import controller.MenuSudoku;
-//import testing.ValidatorTest;
-
-//put all of the sudoku solving bits into a package
-//sudoku board or grid- formalise later with better variable names
-//class with just the validators?
 
 public class SudokuSolver
 {
-    private int[][] _sudokuBoard;
+    private int[][] _sudokuGrid;
     private boolean[][] _initialCells;
     public final int gridSize = 9;
     public final int boxSize = 3;
 
     public SudokuSolver()
     {
-        _sudokuBoard = new int[gridSize][gridSize];
+        _sudokuGrid = new int[gridSize][gridSize];
         _initialCells = new boolean[gridSize][gridSize];
     }
 
-    public int[][] initialiseBoard(int[][] tempBoard)
+    public int[][] initialiseBoard(int[][] tempGrid)
     {
         for (int r = 0; r < gridSize; r++)
         {
             for (int c = 0; c < gridSize; c++)
             {
-                _sudokuBoard[r][c] = tempBoard[r][c];
-                _initialCells[r][c] = tempBoard[r][c] != 0;
+                _sudokuGrid[r][c] = tempGrid[r][c]; //sets up sudoku grid
+                _initialCells[r][c] = tempGrid[r][c] != 0; //sets up clone of original grid, to avoid user overwriting original cells
             }
         }
-        return _sudokuBoard;
+        return _sudokuGrid;
     }
 
     public boolean makeMove(int row, int col, int number)
@@ -42,7 +37,7 @@ public class SudokuSolver
         }
         if (valid(row, col, number))
         {
-            _sudokuBoard[row][col] = number;
+            _sudokuGrid[row][col] = number;
             return true;
         } else
         {
@@ -55,11 +50,11 @@ public class SudokuSolver
         return validInRow(row, number) && validInCol(col, number) && validInBox(row, col, number);
     }
 
-    public boolean validInRow(int row, int number) //if the same number appears in the row already, returns false
+    public boolean validInRow(int row, int number) //if the same number appears in the same row, returns false
     {
         for (int c = 0; c < gridSize; c++)
         {
-            if(_sudokuBoard[row][c] == number)
+            if(_sudokuGrid[row][c] == number)
             {
                 swapMove(row, c, number);
                 return false;
@@ -68,11 +63,11 @@ public class SudokuSolver
         return true;
     }
 
-    public boolean validInCol(int col, int number)
+    public boolean validInCol(int col, int number) //if the same number appears in the same column, returns false
     {
         for (int r = 0; r < gridSize; r++)
         {
-            if(_sudokuBoard[r][col] == number)
+            if(_sudokuGrid[r][col] == number)
             {
                 swapMove(r, col, number);
                 return false;
@@ -81,7 +76,7 @@ public class SudokuSolver
         return true;
     }
 
-    public boolean validInBox(int row, int col, int number) //see how I have partitioned my sudoku grid into 3x3 boxes
+    public boolean validInBox(int row, int col, int number) //if the same number appears in the same 3x3 box, returns false
     {
         int boxRowStart = row - (row % boxSize);
         int boxColStart = col - (col % boxSize);
@@ -90,7 +85,7 @@ public class SudokuSolver
         {
             for (int c = 0; c < boxSize; c++)
             {
-                if(_sudokuBoard[boxRowStart + r][boxColStart + c] == number)
+                if(_sudokuGrid[boxRowStart + r][boxColStart + c] == number)
                 {
                     swapMove((boxRowStart+r), (boxColStart+c), number);
                     return false;
@@ -102,7 +97,7 @@ public class SudokuSolver
 
     public void swapMove(int rowOfNumToSwap, int colOfNumToSwap, int number)
     {
-        System.out.println(number + " already exists within the coordinates [" + rowOfNumToSwap + "][" +  colOfNumToSwap + "].");
+        System.out.println(number + " already exists within the coordinates [" + (rowOfNumToSwap + 1) + "][" + (colOfNumToSwap + 1) + "].");
         System.out.println("Would you like to abandon the move, or change the original coordinate's value to zero?");
         String abandonMoveOrChangeToZero = "";
         //During the test, comment abandonMoveOrChangeToZero, and uncomment abandonMoveOrChangeToZero = "abandon"
@@ -114,7 +109,6 @@ public class SudokuSolver
 
             if(abandonMoveOrChangeToZero.contains("abandon"))
             {
-                System.out.println("\nAbandoning move...");
                 break;
             }
             else if(abandonMoveOrChangeToZero.contains("zero"))
@@ -127,7 +121,7 @@ public class SudokuSolver
                 else
                 {
                     System.out.println("The original number has been set to zero.");
-                    _sudokuBoard[rowOfNumToSwap][colOfNumToSwap] = 0;
+                    _sudokuGrid[rowOfNumToSwap][colOfNumToSwap] = 0;
                     break;
                 }
             }
@@ -140,19 +134,19 @@ public class SudokuSolver
         {
             for (int c = 0; c < gridSize; c++)
             {
-                if (_sudokuBoard[r][c] == 0)
+                if (_sudokuGrid[r][c] == 0) //if there is a zero in the grid, the sudoku is not solved
                 {
                     return false;
                 }
 
-                int tempNum = _sudokuBoard[r][c];
-                _sudokuBoard[r][c] = 0;
-                if (!valid(r, c, tempNum))
+                int tempNum = _sudokuGrid[r][c];
+                _sudokuGrid[r][c] = 0;
+                if (!valid(r, c, tempNum)) 
                 {
-                    _sudokuBoard[r][c] = tempNum;
+                    _sudokuGrid[r][c] = tempNum;
                     return false;
                 }
-                _sudokuBoard[r][c] = tempNum;
+                _sudokuGrid[r][c] = tempNum;
             }
         }
         return true;
