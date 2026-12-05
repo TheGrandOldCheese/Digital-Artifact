@@ -20,10 +20,10 @@ public class OutOfBoundsTest implements PassFailMetrics
         GeneralisedExceptionHandling.outOfBoundsCheck(10);
         MasterTester.checkTestResult("Error message, 10 is out of bounds" , MasterTester.TESTRESULT);
 
-        new OutOfBoundsTest().passedFailMetrics(MasterTester.PASSED, MasterTester.FAILED);
+        new OutOfBoundsTest().passFailMetrics(MasterTester.PASSED, MasterTester.FAILED);
     }
 
-    public void passedFailMetrics(int PASSED, int FAILED)
+    public void passFailMetrics(int PASSED, int FAILED)
     {
         System.out.println("\nOut of Bounds Test Results\n  Passed: " + PASSED + "\n  Failed: " + FAILED);
         if (FAILED == 0)
