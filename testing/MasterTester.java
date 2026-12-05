@@ -21,8 +21,8 @@ public class MasterTester
         }
     }
 
-    interface PassedFailMetrics 
+    interface PassFailMetrics 
     {
-        void passedFailMetrics(int PASSED, int FAILED);
+        void passFailMetrics(int PASSED, int FAILED);
     }
 }
