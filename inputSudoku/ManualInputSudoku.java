@@ -1,159 +1,62 @@
-package sudokuSolve;
-
+package inputSudoku;
+import assistants.*;
 import controller.MenuSudoku;
-//import testing.ValidatorTest;
 
-//put all of the sudoku solving bits into a package
-//sudoku board or grid- formalise later with better variable names
-//class with just the validators?
-
-public class SudokuSolver
+public class ManualInputSudoku 
 {
-    private int[][] _sudokuBoard;
-    private boolean[][] _initialCells;
-    public final int gridSize = 9;
-    public final int boxSize = 3;
-
-    public SudokuSolver()
+    
+    public static void inputSudoku()
     {
-        _sudokuBoard = new int[gridSize][gridSize];
-        _initialCells = new boolean[gridSize][gridSize];
-    }
+        System.out.println("The sudoku comes in this format...\n");  
+        
+        int[][] sudokuGrid; 
+        sudokuGrid = new int[9][9]; //initialises empty 9x9 sudoku grid as a 2D array
+        
+        PrintReadableSudoku.print2DArray(sudokuGrid);
+        System.out.println("\n...where '0' is a placeholder.\n");
 
-    public int[][] initialiseBoard(int[][] tempBoard)
-    {
-        for (int r = 0; r < gridSize; r++)
+        int columnNum = 0;
+        int rowNum = 0; 
+        String proceedInputSudoku = ""; //determines whether user wants to continue inputting values in the sudoku
+
+        System.out.println("Please enter a row and column number to replace with a number between '1' and '9' inclusive.");
+        System.out.println("For example, the coordinate in the top left corner is [1][1].");
+        while(!(proceedInputSudoku.equals("no"))) 
         {
-            for (int c = 0; c < gridSize; c++)
-            {
-                _sudokuBoard[r][c] = tempBoard[r][c];
-                _initialCells[r][c] = tempBoard[r][c] != 0;
-            }
+            System.out.println("Column: ");
+            columnNum = GeneralisedExceptionHandling.inputMismatchExceptionCheck(); //is the number an integer?
+            columnNum = GeneralisedExceptionHandling.outOfBoundsCheck(columnNum-1); //is the number between 1 and 9 inclusive?
+            
+            System.out.println("Row: "); 
+            rowNum = GeneralisedExceptionHandling.inputMismatchExceptionCheck();
+            rowNum = GeneralisedExceptionHandling.outOfBoundsCheck(rowNum-1);
+
+
+            //once the inputs pass the exception handling, it is time to swap out the '0's with the number the user wants to insert
+            System.out.println("\nWhat number would you like to replace " + sudokuGrid[columnNum][rowNum] + " with?");
+            int numToInsertInGrid = 0;
+
+            numToInsertInGrid = GeneralisedExceptionHandling.inputMismatchExceptionCheck();
+            numToInsertInGrid = GeneralisedExceptionHandling.outOfBoundsCheck(numToInsertInGrid);
+
+            sudokuGrid[rowNum][columnNum] = numToInsertInGrid; //puts the number the user wants to insert in the user's chosen coordinate
+
+            System.out.println("Thank you. The switch has been made.\n");
+             
+
+            System.out.println("Please see the current board:\n");
+            PrintReadableSudoku.print2DArray(sudokuGrid); 
+
+            System.out.println("\nDo you want to continue with option one?");
+            proceedInputSudoku = MenuSudoku.SCANNER.next().toLowerCase(); //gap should be fixed
         }
-        return _sudokuBoard;
-    }
+        
+        MenuSudoku.SCANNER.nextLine();  //ensures that the code does not immediately close after finishing this option
+        
 
-    public boolean makeMove(int row, int col, int number)
-    {
-        if (_initialCells[row][col])
-        {
-            System.out.println("You cannot alter an initial cell.");
-            return false;
-        }
-        if (valid(row, col, number))
-        {
-            _sudokuBoard[row][col] = number;
-            return true;
-        } else
-        {
-            return false;
-        }
-    }
+        System.out.println("\nWhat would you like to call this sudoku?"); //
 
-    private boolean valid(int row, int col, int number)
-    {
-        return validInRow(row, number) && validInCol(col, number) && validInBox(row, col, number);
-    }
-
-    public boolean validInRow(int row, int number) //if the same number appears in the row already, returns false
-    {
-        for (int c = 0; c < gridSize; c++)
-        {
-            if(_sudokuBoard[row][c] == number)
-            {
-                swapMove(row, c, number);
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public boolean validInCol(int col, int number)
-    {
-        for (int r = 0; r < gridSize; r++)
-        {
-            if(_sudokuBoard[r][col] == number)
-            {
-                swapMove(r, col, number);
-                return false;
-            }
-        }
-        return true;
-    }
-
-    public boolean validInBox(int row, int col, int number) //see how I have partitioned my sudoku grid into 3x3 boxes
-    {
-        int boxRowStart = row - (row % boxSize);
-        int boxColStart = col - (col % boxSize);
-
-        for (int r = 0; r < boxSize; r++)
-        {
-            for (int c = 0; c < boxSize; c++)
-            {
-                if(_sudokuBoard[boxRowStart + r][boxColStart + c] == number)
-                {
-                    swapMove((boxRowStart+r), (boxColStart+c), number);
-                    return false;
-                }
-            }
-        }
-        return true;
-    }
-
-    public void swapMove(int rowOfNumToSwap, int colOfNumToSwap, int number)
-    {
-        System.out.println(number + " already exists within the coordinates [" + (rowOfNumToSwap + 1) + "][" + (colOfNumToSwap + 1) + "].");
-        System.out.println("Would you like to abandon the move, or change the original coordinate's value to zero?");
-        String abandonMoveOrChangeToZero = "";
-        //During the test, comment abandonMoveOrChangeToZero, and uncomment abandonMoveOrChangeToZero = "abandon"
-
-        while (true)
-        {
-            //abandonMoveOrChangeToZero = "abandon";
-            abandonMoveOrChangeToZero = MenuSudoku.SCANNER.nextLine().toLowerCase();
-
-            if(abandonMoveOrChangeToZero.contains("abandon"))
-            {
-                break;
-            }
-            else if(abandonMoveOrChangeToZero.contains("zero"))
-            {
-                if(_initialCells[rowOfNumToSwap][colOfNumToSwap])
-                {
-                    System.out.println("The original coorindate is an initial number. You cannot alter an initial cell.");
-                    break;
-                }
-                else
-                {
-                    System.out.println("The original number has been set to zero.");
-                    _sudokuBoard[rowOfNumToSwap][colOfNumToSwap] = 0;
-                    break;
-                }
-            }
-        }
-    }
-
-    public boolean isSolved()
-    {
-        for (int r = 0; r < gridSize; r++)
-        {
-            for (int c = 0; c < gridSize; c++)
-            {
-                if (_sudokuBoard[r][c] == 0)
-                {
-                    return false;
-                }
-
-                int tempNum = _sudokuBoard[r][c];
-                _sudokuBoard[r][c] = 0;
-                if (!valid(r, c, tempNum))
-                {
-                    _sudokuBoard[r][c] = tempNum;
-                    return false;
-                }
-                _sudokuBoard[r][c] = tempNum;
-            }
-        }
-        return true;
+        String sudokuName = MenuSudoku.SCANNER.nextLine();
+        FileReadWriteAppend.writeSudokuIntoFile(sudokuGrid, sudokuName);
     }
 }
