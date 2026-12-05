@@ -40,10 +40,10 @@ public class ValidatorInSudokuSolverTest implements PassFailMetrics
         MasterTester.TESTRESULT = sudokuGameTest.validInBox(1, 2, 5);
         MasterTester.checkTestResult("validInBox returns false", !MasterTester.TESTRESULT);
 
-        new ValidatorInSudokuSolverTest().passedFailMetrics(MasterTester.PASSED, MasterTester.FAILED);
+        new ValidatorInSudokuSolverTest().passFailMetrics(MasterTester.PASSED, MasterTester.FAILED);
     }
 
-    public void passedFailMetrics(int PASSED, int FAILED)
+    public void passFailMetrics(int PASSED, int FAILED)
         {
             System.out.println("\nValidator Test Results\n  Passed: " + PASSED + "\n  Failed: " + FAILED);
             if (FAILED == 0)
