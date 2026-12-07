@@ -28,7 +28,7 @@ public class ViewSudoku
 
             else if(viewSolvedOrUnsolved.equals("solved"))
             {
-                sudokuGridToView = FileReadWriteAppend.fileIntoSudokuGrid(fileToBeViewedAsASudoku, sudokuGridToView, 11, 18); //last two integers are the range of the solved sudoku in the text file
+                sudokuGridToView = FileReadWriteAppend.fileIntoSudokuGrid(fileToBeViewedAsASudoku, sudokuGridToView, 10, 18); //last two integers are the range of the solved sudoku in the text file
 
                 if(isSudokuEmpty(sudokuGridToView)) //is there a solved sudoku in the file?
                 {
