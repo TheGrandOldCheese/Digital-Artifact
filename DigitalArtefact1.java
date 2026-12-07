@@ -1,17 +1,14 @@
+import testing.*;
 import controller.MenuSudoku;
 
-import testing.*;
-
-public class DigitalArtefact1
+public class DigitalArtefact
 {
     public static void main(String[] args)
     {
-        //Testing- move back
+        MenuSudoku.mainMenu();
+
+        //Testing
         //ValidatorInSudokuSolverTest.inputTest();
         //OutOfBoundsTest.outOfBoundsTest();
-        //InputMismatchExceptionTest.inputMismatchExceptionTest();
-
-        MenuSudoku.mainMenu();
     }
 }
-
