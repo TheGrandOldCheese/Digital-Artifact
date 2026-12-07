@@ -32,3 +32,6 @@ public class OutOfBoundsTest implements PassFailMetrics
             }
     }
 }
+
+//I was advised that I did not need to test my try-catches
+//However, I had already coded this, so have left it
