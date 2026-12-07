@@ -100,7 +100,7 @@ public class SudokuSolver
         System.out.println(number + " already exists within the coordinates [" + (rowOfNumToSwap + 1) + "][" + (colOfNumToSwap + 1) + "].");
         System.out.println("Would you like to abandon the move, or change the original coordinate's value to zero?");
         String abandonMoveOrChangeToZero = "";
-        //During the test, comment abandonMoveOrChangeToZero, and uncomment abandonMoveOrChangeToZero = "abandon"
+        //During the test, comment 'abandonMoveOrChangeToZero = MenuSudoku.SCANNER.nextLine().toLowerCase()', and uncomment 'abandonMoveOrChangeToZero = "abandon"'
 
         while (true)
         {
