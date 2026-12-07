@@ -60,3 +60,6 @@ public class ManualInputSudoku
         FileReadWriteAppend.writeSudokuIntoFile(sudokuGrid, sudokuName);
     }
 }
+
+//Why a 2D array?
+//I can use it to store rows and columns easier
