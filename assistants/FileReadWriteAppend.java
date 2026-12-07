@@ -94,3 +94,9 @@ public class FileReadWriteAppend
         return builder;
     }
 }
+
+//Why StringBuilder()?
+//It enables me to edit a string many times, faster.
+
+//Why BufferedReader/Writer?
+//Good for the text file size 
