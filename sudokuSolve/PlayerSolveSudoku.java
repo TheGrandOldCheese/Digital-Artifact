@@ -31,11 +31,11 @@ public class PlayerSolveSudoku
         {
             PrintReadableSudoku.print2DArray(tempGrid);
 
-            System.out.println("Please enter row number: ");
+            System.out.println("Please enter the row number: ");
             int rowNumSolveTime = GeneralisedExceptionHandling.inputMismatchExceptionCheck();
             rowNumSolveTime = GeneralisedExceptionHandling.outOfBoundsCheck(rowNumSolveTime-1);
 
-            System.out.println("Please enter column number: ");
+            System.out.println("Please enter the column number: ");
             int columnNumSolveTime = GeneralisedExceptionHandling.inputMismatchExceptionCheck();
             columnNumSolveTime = GeneralisedExceptionHandling.outOfBoundsCheck(columnNumSolveTime-1);
 
