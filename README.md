@@ -11,11 +11,7 @@ Each branch represents a major part of the code:
 
 ## **Text Files**
 There are also two text files that can be used to test the code.
-I would recommend using 'NearlyComplete.txt' for solving the sudoku, as it takes a while to input numbers into the sudoku.
+I would recommend using 'NearlyComplete.txt' for  jsolving the sudoku, as it takes a while to input numbers into the sudoku.
 
 ## **Testing**
-### ValidatorInSudokuSolverTest
-Within 'swapMove', comment 'abandonMoveOrChangeToZero = MenuSudoku.SCANNER.nextLine().toLowerCase()' (line 107), and uncomment 'abandonMoveOrChangeToZero = "abandon"' (106).
-### OutOfBoundsTesst
-Within 'outOfBoundsCheck', comment 'value = GeneralisedExceptionHandling.inputMismatchExceptionCheck();' (line 48) and uncomment 'break' (line 50).
-
+Uncomment the tests you would like to see performed.
