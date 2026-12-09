@@ -11,7 +11,7 @@ Each branch represents a major part of the code:
 
 ## **Text Files**
 There are also two text files that can be used to test the code.
-I would recommend using 'NearlyComplete.txt' for  jsolving the sudoku, as it takes a while to input numbers into the sudoku.
+I would recommend using 'NearlyComplete.txt' for solving the sudoku, as it takes a while to input numbers into the sudoku.
 
 ## **Testing**
 Uncomment the tests you would like to see performed.
