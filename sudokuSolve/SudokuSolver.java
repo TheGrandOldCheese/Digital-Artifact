@@ -34,7 +34,7 @@ public class SudokuSolver
             System.out.println("You cannot alter an initial cell.");
             return false;
         }
-        if (valid(row, col, number))
+        if (valid(row, col, number, false))
         {
             _sudokuGrid[row][col] = number;
             return true;
@@ -44,17 +44,21 @@ public class SudokuSolver
         }
     }
 
-    private boolean valid(int row, int col, int number)
+    private boolean valid(int row, int col, int number, boolean isTestOccurring)
     {
-        return validInRow(row, number) && validInCol(col, number) && validInBox(row, col, number);
+        return validInRow(row, number, isTestOccurring) && validInCol(col, number, isTestOccurring) && validInBox(row, col, number, isTestOccurring);
     }
 
-    public boolean validInRow(int row, int number) //if the same number appears in the same row, returns false
+    public boolean validInRow(int row, int number, boolean isTestOccurring) //if the same number appears in the same row, returns false
     {
         for (int c = 0; c < gridSize; c++)
         {
             if(_sudokuGrid[row][c] == number)
             {
+                if (isTestOccurring)
+                {
+                    return false;
+                }
                 swapMove(row, c, number);
                 return false;
             }
@@ -62,12 +66,16 @@ public class SudokuSolver
         return true;
     }
 
-    public boolean validInCol(int col, int number) //if the same number appears in the same column, returns false
+    public boolean validInCol(int col, int number, boolean isTestOccurring) //if the same number appears in the same column, returns false
     {
         for (int r = 0; r < gridSize; r++)
         {
             if(_sudokuGrid[r][col] == number)
             {
+                if (isTestOccurring)
+                {
+                    return false;
+                }
                 swapMove(r, col, number);
                 return false;
             }
@@ -75,7 +83,7 @@ public class SudokuSolver
         return true;
     }
 
-    public boolean validInBox(int row, int col, int number) //if the same number appears in the same 3x3 box, returns false
+    public boolean validInBox(int row, int col, int number, boolean isTestOccurring) //if the same number appears in the same 3x3 box, returns false
     {
         int boxRowStart = row - (row % boxSize);
         int boxColStart = col - (col % boxSize);
@@ -86,6 +94,10 @@ public class SudokuSolver
             {
                 if(_sudokuGrid[boxRowStart + r][boxColStart + c] == number)
                 {
+                    if (isTestOccurring)
+                    {
+                        return false;
+                    }
                     swapMove((boxRowStart+r), (boxColStart+c), number);
                     return false;
                 }
@@ -138,7 +150,7 @@ public class SudokuSolver
 
                 int tempNum = _sudokuGrid[r][c];
                 _sudokuGrid[r][c] = 0;
-                if (!valid(r, c, tempNum)) 
+                if (!valid(r, c, tempNum, false))
                 {
                     _sudokuGrid[r][c] = tempNum;
                     return false;
@@ -149,3 +161,4 @@ public class SudokuSolver
         return true;
     }
 }
+
