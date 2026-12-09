@@ -34,4 +34,7 @@ public class OutOfBoundsTest implements PassFailMetrics
 }
 
 //I was advised that I did not need to test my try-catches
+//Hence this is the only unit test for a try-catch
 //However, I had already coded this, so have left it
+
+//No need to test for non-integer inputs; that is handled by inputMismatchExceptionCheck
