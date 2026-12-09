@@ -18,11 +18,12 @@ public class GeneralisedExceptionHandling
         value = MenuSudoku.SCANNER.nextInt();
         MenuSudoku.SCANNER.nextLine();
         checkState = true;
-    
+        MasterTester.TESTRESULT = true;
       }
       catch(Exception e)
       {
         System.out.println("Error, inputMismatchException");
+        MasterTester.TESTRESULT = false; 
         MenuSudoku.SCANNER.nextLine();
       }
     }while(checkState == false);
@@ -31,7 +32,7 @@ public class GeneralisedExceptionHandling
 
 //-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-  public static int outOfBoundsCheck(int value)
+  public static int outOfBoundsCheck(int value, int isTestOccurring)
   {
     while(value < 0 || value > 9)
     {
@@ -41,14 +42,17 @@ public class GeneralisedExceptionHandling
       }
       catch(outOfBounds e) //this catches any numbers outside of 1 and 9
       {
+        if (isTestOccurring == 1) //makes testing automatic (see earlier commits)
+        {
+          MasterTester.TESTRESULT = false;
+          break;
+        }
         System.out.println("Error, " + e);
-        MasterTester.TESTRESULT = false;
-        //comment the below if doing testing
-        value = GeneralisedExceptionHandling.inputMismatchExceptionCheck();
+        value = GeneralisedExceptionHandling.inputMismatchExceptionCheck(); //forces loop in previous method until user inputs a correct integer
       }
-      MasterTester.TESTRESULT = true;
     }
-    return value;  //...otherwise the program continues as normal
+    MasterTester.TESTRESULT = true;
+    return value;
   }
   
   static class outOfBounds extends Exception  //custom exception
@@ -59,5 +63,4 @@ public class GeneralisedExceptionHandling
         }
     }
 }
-
 
