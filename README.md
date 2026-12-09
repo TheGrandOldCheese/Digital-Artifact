@@ -9,6 +9,8 @@ Each branch represents a major part of the code:
 5. SudokuSolverViewSudoku
 6. SudokuSolverTesting
 
+'main' includes the first commit and the very last.
+
 ## **Text Files**
 There are also two text files that can be used to test the code.
 I would recommend using 'NearlyComplete.txt' for solving the sudoku, as it takes a while to input numbers into the sudoku.
