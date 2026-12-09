@@ -17,7 +17,7 @@ public class PlayerSolveSudoku
         if(fileName.contains("menu"))
             {
                 System.out.println("Returning to the main menu...");
-                MenuSudoku.mainMenu(); 
+                MenuSudoku.mainMenu(); //FIX
             }
         
         FileReadWriteAppend.fileIntoSudokuGrid(fileName, tempGrid, 0, 8); //reads unsolved sudoku
@@ -33,15 +33,15 @@ public class PlayerSolveSudoku
 
             System.out.println("Please enter the row number: ");
             int rowNumSolveTime = GeneralisedExceptionHandling.inputMismatchExceptionCheck();
-            rowNumSolveTime = GeneralisedExceptionHandling.outOfBoundsCheck((rowNumSolveTime-1), 0);
+            rowNumSolveTime = GeneralisedExceptionHandling.outOfBoundsCheck((rowNumSolveTime-1), false);
 
             System.out.println("Please enter the column number: ");
             int columnNumSolveTime = GeneralisedExceptionHandling.inputMismatchExceptionCheck();
-            columnNumSolveTime = GeneralisedExceptionHandling.outOfBoundsCheck((columnNumSolveTime-1), 0);
+            columnNumSolveTime = GeneralisedExceptionHandling.outOfBoundsCheck((columnNumSolveTime-1), false);
 
             System.out.println("\nWhat number would you like to replace it with?");
             int newNumSolveTime = GeneralisedExceptionHandling.inputMismatchExceptionCheck();
-            newNumSolveTime = GeneralisedExceptionHandling.outOfBoundsCheck((newNumSolveTime), 0);
+            newNumSolveTime = GeneralisedExceptionHandling.outOfBoundsCheck((newNumSolveTime), false);
 
             if(sudokuGame.makeMove(rowNumSolveTime, columnNumSolveTime, newNumSolveTime)) //if the move is valid...
             {
