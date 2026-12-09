@@ -25,11 +25,11 @@ public class ManualInputSudoku
         {
             System.out.println("Column: ");
             columnNum = GeneralisedExceptionHandling.inputMismatchExceptionCheck(); //is the number an integer?
-            columnNum = GeneralisedExceptionHandling.outOfBoundsCheck((columnNum-1), 0); //is the number between 1 and 9 inclusive?
+            columnNum = GeneralisedExceptionHandling.outOfBoundsCheck((columnNum-1), false); //is the number between 1 and 9 inclusive?
             
             System.out.println("Row: "); 
             rowNum = GeneralisedExceptionHandling.inputMismatchExceptionCheck();
-            rowNum = GeneralisedExceptionHandling.outOfBoundsCheck((rowNum-1), 0);
+            rowNum = GeneralisedExceptionHandling.outOfBoundsCheck((rowNum-1), false);
 
 
             //once the inputs pass the exception handling, it is time to swap out the '0's with the number the user wants to insert
@@ -37,7 +37,7 @@ public class ManualInputSudoku
             int numToInsertInGrid = 0;
 
             numToInsertInGrid = GeneralisedExceptionHandling.inputMismatchExceptionCheck();
-            numToInsertInGrid = GeneralisedExceptionHandling.outOfBoundsCheck(numToInsertInGrid,0);
+            numToInsertInGrid = GeneralisedExceptionHandling.outOfBoundsCheck(numToInsertInGrid,false);
 
             sudokuGrid[rowNum][columnNum] = numToInsertInGrid; //puts the number the user wants to insert in the user's chosen coordinate
 
