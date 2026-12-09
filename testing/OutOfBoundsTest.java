@@ -7,17 +7,17 @@ public class OutOfBoundsTest implements PassFailMetrics
 {
     public static void outOfBoundsTest()
     {   
-        //see instructions in GeneralisedExceptionHandling
+        //second parameter is to make testing automatic
         System.out.println("\noutOfBoundsTest: shouldBeAccepted");
 
-        GeneralisedExceptionHandling.outOfBoundsCheck(1);
+        GeneralisedExceptionHandling.outOfBoundsCheck(1, 1);
         MasterTester.checkTestResult("Returns 1 ", MasterTester.TESTRESULT);
 
-        GeneralisedExceptionHandling.outOfBoundsCheck(9);
+        GeneralisedExceptionHandling.outOfBoundsCheck(9, 1);
         MasterTester.checkTestResult("Returns 9 ", MasterTester.TESTRESULT);
 
         System.out.println("\noutOfBoundsTest: shouldBeRejected");
-        GeneralisedExceptionHandling.outOfBoundsCheck(10);
+        GeneralisedExceptionHandling.outOfBoundsCheck(10, 1);
         MasterTester.checkTestResult("Error message, 10 is out of bounds" , MasterTester.TESTRESULT);
 
         new OutOfBoundsTest().passFailMetrics(MasterTester.PASSED, MasterTester.FAILED);
