@@ -55,7 +55,7 @@ public class MenuSudoku
             proceedWithProgram = SCANNER.nextLine().toLowerCase();
         }
 
-        System.out.println("The programme will exit now. Goodbye!");
+        System.out.println("The programme will exit now. Goodbye " + forename + "!");
         SCANNER.close();
     }
 }
