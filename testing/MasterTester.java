@@ -1,11 +1,10 @@
 package testing;
-//get lecturer opinion
 
 public class MasterTester 
 {
     public static int PASSED = 0;
     public static int FAILED = 0;
-
+   
     static void checkTestResult(String descriptionOfTest, boolean condition)
     {
         if (condition)
@@ -25,3 +24,6 @@ public class MasterTester
         void passFailMetrics(int PASSED, int FAILED);
     }
 }
+
+//Why an interface?
+//My testers both require a conclusion that has the same properties yet slightly different messages
