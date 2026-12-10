@@ -1,12 +1,13 @@
 package testing;
 
+import assistants.FileReadWriteAppend;
 import sudokuSolve.SudokuSolver;
 import testing.MasterTester.PassFailMetrics;
-import assistants.FileReadWriteAppend;
 
 
 public class ValidatorInSudokuSolverTest implements PassFailMetrics
 {
+    public static boolean VALIDATORTESTRESULT;
 
     public static void inputTest()
     {
@@ -15,30 +16,29 @@ public class ValidatorInSudokuSolverTest implements PassFailMetrics
         FileReadWriteAppend.fileIntoSudokuGrid(fileName, gridToBeTested, 0, 8);
 
 
-        SudokuSolver sudokuGameTest = new SudokuSolver();
-        gridToBeTested = sudokuGameTest.initialiseBoard(gridToBeTested);
+        SudokuSolver sudokuGameTest = new SudokuSolver(); //sets up sudoku object
+        gridToBeTested = sudokuGameTest.initialiseBoard(gridToBeTested); //initialises board
 
 
         System.out.println("\nValidators: shouldBeValid");
-        MasterTester.TESTRESULT = sudokuGameTest.validInRow(1, 2);
-        MasterTester.checkTestResult("validInRow returns true", MasterTester.TESTRESULT);
+        VALIDATORTESTRESULT = sudokuGameTest.validInRow(1, 2, true);
+        MasterTester.checkTestResult("validInRow returns true", VALIDATORTESTRESULT);
 
-        MasterTester.TESTRESULT = sudokuGameTest.validInCol(3, 3);
-        MasterTester.checkTestResult("validInCol returns true", MasterTester.TESTRESULT);
+        VALIDATORTESTRESULT = sudokuGameTest.validInCol(3, 3, true);
+        MasterTester.checkTestResult("validInCol returns true", VALIDATORTESTRESULT);
 
-        MasterTester.TESTRESULT = sudokuGameTest.validInBox(1, 2, 2);
-        MasterTester.checkTestResult("validInBox returns true", MasterTester.TESTRESULT);
+        VALIDATORTESTRESULT = sudokuGameTest.validInBox(1, 2, 2, true);
+        MasterTester.checkTestResult("validInBox returns true", VALIDATORTESTRESULT);
 
-        //see instructions in SudokuSolver.java
         System.out.println("\nValidators: shouldBeInvalid");
-        MasterTester.TESTRESULT = sudokuGameTest.validInRow(3, 8);
-        MasterTester.checkTestResult("validInRow returns false", !MasterTester.TESTRESULT);
+        VALIDATORTESTRESULT = sudokuGameTest.validInRow(3, 8, true);
+        MasterTester.checkTestResult("validInRow returns false", !(VALIDATORTESTRESULT));
 
-        MasterTester.TESTRESULT = sudokuGameTest.validInCol(8, 5);
-        MasterTester.checkTestResult("validInCol returns false", !MasterTester.TESTRESULT);
+        VALIDATORTESTRESULT = sudokuGameTest.validInCol(8, 5, true);
+        MasterTester.checkTestResult("validInCol returns false", !(VALIDATORTESTRESULT));
 
-        MasterTester.TESTRESULT = sudokuGameTest.validInBox(1, 2, 5);
-        MasterTester.checkTestResult("validInBox returns false", !MasterTester.TESTRESULT);
+        VALIDATORTESTRESULT = sudokuGameTest.validInBox(1, 2, 5, true);
+        MasterTester.checkTestResult("validInBox returns false", !(VALIDATORTESTRESULT));
 
         new ValidatorInSudokuSolverTest().passFailMetrics(MasterTester.PASSED, MasterTester.FAILED);
     }
