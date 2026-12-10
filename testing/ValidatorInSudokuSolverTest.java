@@ -50,5 +50,7 @@ public class ValidatorInSudokuSolverTest implements PassFailMetrics
             {
                 System.out.println("The logic behind the validators is sound.");
             }
+            MasterTester.PASSED = 0; //otherwise adds on to outOfBoundsTest
+            MasterTester.FAILED = 0;
         }
 }
