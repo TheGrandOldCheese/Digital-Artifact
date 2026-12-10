@@ -5,7 +5,6 @@ public class MasterTester
 {
     public static int PASSED = 0;
     public static int FAILED = 0;
-    public static boolean TESTRESULT = true;
 
     static void checkTestResult(String descriptionOfTest, boolean condition)
     {
