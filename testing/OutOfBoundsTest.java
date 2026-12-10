@@ -5,22 +5,36 @@ import assistants.GeneralisedExceptionHandling;
 
 public class OutOfBoundsTest implements PassFailMetrics
 {
+    public static int NUMTEST;
+
     public static void outOfBoundsTest()
     {   
         //second parameter is to make testing automatic
         System.out.println("\noutOfBoundsTest: shouldBeAccepted");
 
-        GeneralisedExceptionHandling.outOfBoundsCheck(1, 1);
-        MasterTester.checkTestResult("Returns 1 ", MasterTester.TESTRESULT);
+        NUMTEST = GeneralisedExceptionHandling.outOfBoundsCheck(1, true);
+        MasterTester.checkTestResult("Returns 1 ", numTestResult(NUMTEST));
 
-        GeneralisedExceptionHandling.outOfBoundsCheck(9, 1);
-        MasterTester.checkTestResult("Returns 9 ", MasterTester.TESTRESULT);
+        NUMTEST = GeneralisedExceptionHandling.outOfBoundsCheck(9, true);
+        MasterTester.checkTestResult("Returns 9 ", numTestResult(NUMTEST));
 
         System.out.println("\noutOfBoundsTest: shouldBeRejected");
-        GeneralisedExceptionHandling.outOfBoundsCheck(10, 1);
-        MasterTester.checkTestResult("Error message, 10 is out of bounds" , MasterTester.TESTRESULT);
+        NUMTEST = GeneralisedExceptionHandling.outOfBoundsCheck(10, true);
+        MasterTester.checkTestResult("Error message, 10 is out of bounds" , !(numTestResult(NUMTEST)));
 
         new OutOfBoundsTest().passFailMetrics(MasterTester.PASSED, MasterTester.FAILED);
+    }
+
+    public static boolean numTestResult(int NUMTEST)
+    {
+        if (NUMTEST == -1)
+        {
+            return false; //error thrown
+        }
+        else
+        {
+            return true; //no error
+        }
     }
 
     public void passFailMetrics(int PASSED, int FAILED)
