@@ -99,4 +99,6 @@ public class FileReadWriteAppend
 //It enables me to edit a string many times, faster.
 
 //Why BufferedReader/Writer?
-//Good for the text file size 
+//Good for the text file size, fast
+
+//Found each on StackOverflow
