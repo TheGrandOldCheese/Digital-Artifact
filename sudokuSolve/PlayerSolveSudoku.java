@@ -17,7 +17,7 @@ public class PlayerSolveSudoku
         if(fileName.contains("menu"))
             {
                 System.out.println("Returning to the main menu...");
-                MenuSudoku.mainMenu(); //FIX
+                MenuSudoku.mainMenu();
             }
         
         FileReadWriteAppend.fileIntoSudokuGrid(fileName, tempGrid, 0, 8); //reads unsolved sudoku
@@ -27,7 +27,7 @@ public class PlayerSolveSudoku
 
         boolean gameComplete = false;
 
-        while(!gameComplete)
+        while(!gameComplete) //while the sudoku has not been solved
         {
             PrintReadableSudoku.print2DArray(tempGrid);
 
