@@ -31,7 +31,7 @@ public class GeneralisedExceptionHandling
 
   public static int outOfBoundsCheck(int value, boolean isTestOccurring)
   {
-    while(value < 0 || value > 9)
+    while(value < 0 || value >= 9)
     {
       try
       {
