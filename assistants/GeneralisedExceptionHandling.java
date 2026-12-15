@@ -44,7 +44,7 @@ public class GeneralisedExceptionHandling
           return -1; //error is thrown
         }
         System.out.println("Error, " + e);
-        value = GeneralisedExceptionHandling.inputMismatchExceptionCheck(); //forces loop in previous method until user inputs a correct integer
+        value = GeneralisedExceptionHandling.inputMismatchExceptionCheck() - 1; //forces loop in previous method until user inputs a correct integer
       }
     }
     return value;
